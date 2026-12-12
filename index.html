@@ -2319,7 +2319,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.7';
+var APP_VER = '2.1.8';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -2817,6 +2817,7 @@ function initTicket(){
    应用热更新：检查托管上的 version.json，有新版则下载覆盖本地页面
    ========================================================= */
 var UPDATE_URL_KEY = 'hn_update_base_url';
+var JUST_UPDATED_KEY = 'hn_just_updated';
 
 function verGt(a, b){
   var pa = String(a).split('.'), pb = String(b).split('.');
@@ -2832,6 +2833,21 @@ function setUpdateStatus(msg, isErr){
   if (!el) return;
   el.textContent = msg || '';
   el.style.color = isErr ? '#A8461F' : '';
+}
+
+/* 热更新写入成功后会在 localStorage 留下目标版本号；
+   若本次加载的版本正好等于它，说明刚更新完成，弹个提示再清掉标记。
+   无论是点"立即生效"还是手动重开，只要加载到新版都会触发。 */
+function checkJustUpdated(){
+  try {
+    var v = localStorage.getItem(JUST_UPDATED_KEY);
+    if (v && v === APP_VER){
+      localStorage.removeItem(JUST_UPDATED_KEY);
+      setTimeout(function(){
+        toast('更新完成啦！已升级到 v' + APP_VER);
+      }, 650);
+    }
+  } catch(e){}
 }
 
 function checkUpdate(){
@@ -2859,6 +2875,7 @@ function checkUpdate(){
     window.__updateResult = function(id, ok, msg){
       if (done) return; done = true;
       if (ok){
+        try { localStorage.setItem(JUST_UPDATED_KEY, latest); } catch(e){}
         setUpdateStatus('已更新到 v' + latest + (info.note ? ' · ' + info.note : '') + '。点下方按钮立即生效。');
         var btn = document.getElementById('btnCheckUpdate');
         if (btn){
@@ -2891,6 +2908,7 @@ function initUpdate(){
   }
   var btn = document.getElementById('btnCheckUpdate');
   if (btn) btn.onclick = checkUpdate;
+  checkJustUpdated();
 }
 
 /* 首次进入：没有日程时给一天空档，便于直接上手（住 0 晚，避免"1 天 7 晚"的矛盾） */
