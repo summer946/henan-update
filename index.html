@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#FAF8F1" />
+<title>豫你同行</title>
+<style>
+:root{--red:#8C1F28; --red-2:#B22A2E; --gold:#E0A94A; --gold-2:#F2D08A; --paper:#F5F1E6; --paper-2:#FFFDF7; --ink:#1F1D1A; --ink-2:#514B42; --ink-3:#8A8172; --line:rgba(140,31,40,.14); --shadow:0 6px 22px rgba(96,42,20,.08),0 1px 3px rgba(96,42,20,.05); --radius:16px; --safe: env(safe-area-inset-bottom, 0px);}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0; background: radial-gradient(circle at 15% 8%, rgba(224,169,74,.07), transparent 42%), radial-gradient(circle at 88% 22%, rgba(140,31,40,.05), transparent 46%), radial-gradient(circle at 50% 90%, rgba(224,169,74,.05), transparent 50%), var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif; font-size:14px;line-height:1.6; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; overscroll-behavior-y:none;}
+button,input,select{font-family:inherit;font-size:14px;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0;transition:transform .12s ease}
+button:active{transform:scale(.96)}
+/* ---------- 顶栏 ---------- */ header{background: radial-gradient(130% 95% at 88% -10%, rgba(242,208,138,.3), transparent 55%), radial-gradient(90% 80% at 5% 110%, rgba(0,0,0,.22), transparent 60%), linear-gradient(135deg,#A52631,#7A1419 58%,#5C0E13); color:#FFF6E6;padding:20px 16px 16px; position:relative;overflow:hidden;}
+header::after{content:"";position:absolute;inset:0; background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 2px,transparent 2px 9px); pointer-events:none;}
+header .wm{position:absolute;right:-6px;top:-24px;font-size:120px;line-height:1; font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif;font-weight:700; color:rgba(255,246,230,.07);pointer-events:none;user-select:none;}
+header .row{display:flex;align-items:flex-end;gap:10px;position:relative;z-index:1}
+header h1{font-size:22px;margin:0;letter-spacing:.08em;font-weight:700; font-family:"Kaiti SC","STKaiti","KaiTi","楷体",serif; text-shadow:0 2px 6px rgba(0,0,0,.25);}
+header .tagline{font-size:11px;color:rgba(255,246,230,.8);letter-spacing:.18em;margin-top:3px; position:relative;z-index:1;}
+header .auto{margin-left:auto;font-size:11px;color:var(--gold-2); border:1px solid rgba(242,208,138,.5);background:rgba(0,0,0,.12); border-radius:999px;padding:3px 9px;white-space:nowrap; backdrop-filter:blur(4px);}
+/* ---------- 主标签 ---------- */ .tabs{display:flex;gap:3px;padding:6px 8px; background:rgba(255,253,247,.94); backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); position:sticky;top:0;z-index:30;}
+.tabs button{flex:1;padding:8px 2px;font-size:13px;color:var(--ink-3); border-radius:10px;font-weight:500;transition:background .18s,color .18s;}
+.page{display:none}
+.page.on{display:block;animation:pageIn .22s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h2{font-size:14.5px;margin:0 0 12px;display:flex;align-items:center;gap:8px;font-weight:600}
+.card h2 .hint{margin-left:auto;font-size:11px;font-weight:400;color:var(--ink-3)}
+.field:last-child{margin-bottom:0}
+.field > label{display:block;font-size:12px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+input[type="date"],input[type="number"],input[type="text"],select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px; background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.stepper button:active{background:#F3E5C8;transform:none}
+.stepper span{flex:1;text-align:center;font-size:14px;font-weight:600}
+.trav-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.trav-row .name{width:74px;font-size:13px;color:var(--ink-2)}
+.trav-row .stepper{flex:0 0 110px}
+/* ---------- 车票方案 ---------- */ .plan-opt{position:relative;border:1px solid var(--line);border-radius:13px;padding:12px 13px; margin-bottom:9px;background:#fff;transition:all .15s ease;}
+.plan-opt.on::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0; background:linear-gradient(180deg,var(--gold),var(--red));}
+.plan-opt .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-opt .steps{font-size:11.5px;color:var(--ink-2);margin-top:6px;display:none}
+.plan-opt.on .steps{display:block}
+.plan-opt .steps div{padding-left:14px;position:relative}
+.plan-opt .steps div::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%; background:var(--gold)}
+/* ---------- 日程 ---------- */ .day{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius); box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden;}
+.day-head{display:flex;align-items:center;gap:8px;padding:11px 12px; background:linear-gradient(90deg,#F8ECD2,#FDF6E8 55%,#FFFDF7);border-bottom:1px solid var(--line);}
+.day-no{font-size:11px;font-weight:700;color:#FFF3DF; background:linear-gradient(135deg,var(--red-2),var(--red)); border-radius:6px;padding:3px 8px;letter-spacing:.05em; box-shadow:0 2px 5px rgba(140,31,40,.32);}
+.day-head select{width:auto;margin-left:auto;padding:4px 6px;font-size:12px;border-radius:8px;}
+.empty{color:var(--ink-3);font-size:12px;padding:10px 0;text-align:center}
+.item{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px dashed #EDE3CF;}
+.item:last-child{border-bottom:none}
+.item .ic{width:22px;height:22px;border-radius:6px;flex:0 0 auto;display:grid;place-items:center; font-size:10px;color:#fff;background:var(--red);margin-top:1px}
+.item .body{flex:1;min-width:0}
+.item .nm{font-size:13.5px;font-weight:600;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.item .nm .price{font-size:12px;font-weight:600;color:var(--red)}
+.item .ops{display:flex;gap:2px;flex:0 0 auto}
+.item .ops button:active{background:#EADFC9}
+.day-foot{display:flex;gap:8px;padding:0 12px 11px}
+.btn-add{flex:1;border:1px dashed #D9C7A6;border-radius:10px;padding:8px;font-size:12.5px;color:var(--red); background:#FDF8EC;font-weight:500}
+.day-sum{font-size:11.5px;color:var(--ink-3);display:flex;align-items:center;gap:4px;white-space:nowrap}
+/* ---------- 查票 ---------- */ .train{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:10px;box-shadow:0 3px 10px rgba(96,42,20,.05)}
+.train .t1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.train .tno{font-weight:700;color:var(--red);font-size:14px}
+.train .tsta{font-size:13.5px;font-weight:600}
+.train .ttime{font-size:13.5px;font-weight:600}
+.train .tarr{font-size:11.5px;color:var(--ink-3)}
+.train .plus{font-size:10.5px;color:var(--red);font-weight:600}
+.train .seats{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.train .ops2{display:flex;gap:8px;margin-top:9px}
+.train .ops2 button{font-size:11.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#FDF8EC;color:var(--red)}
+.train .price-line{font-size:12px;color:var(--ink-2);margin-top:7px;display:none;line-height:1.7}
+.train .price-line.on{display:block}
+.tbadge.hs{background:#FBEEE8;color:#A8461F}
+.tbadge.d{background:#EAF1FA;color:#25507A}
+.tbadge.slow{background:#EBF5EE;color:#1F6B33}
+.flight{border:1px solid var(--line);border-radius:13px;padding:11px 13px;margin-bottom:9px;background:#fff;box-shadow:0 3px 10px rgba(96,42,20,.05)}
+.flight .f1{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.flight .froute{font-size:13.5px;font-weight:600}
+.flight .fdur{font-size:11.5px;color:var(--ink-3)}
+.flight .fprice{font-size:12px;font-weight:700;color:var(--red)}
+.flight .fmeta{font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.65}
+.flight .fops{margin-top:7px}
+.flight .fops button{font-size:11.5px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:#FDF8EC;color:var(--red)}
+.flight .fops button:disabled{color:var(--ink-3);background:#F5F1E6}
+.cmp{width:100%;border-collapse:collapse;font-size:12px}
+.cmp th,.cmp td{padding:7px 5px;border-bottom:1px solid #EFE6D5;text-align:left;vertical-align:top;line-height:1.55}
+.cmp th{color:var(--ink-3);font-weight:600;font-size:11px;white-space:nowrap}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+/* ---------- 底部操作 ---------- */ .fab-bar{position:fixed;left:0;right:0;bottom:0;z-index:26; background:rgba(245,241,230,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line); padding:8px 12px calc(8px + var(--safe)); display:flex;gap:8px;}
+.fab-bar button{flex:1;padding:10px;border-radius:11px;font-size:13px;font-weight:600;}
+/* ---------- 费用 ---------- */ .cost-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed #EDE3CF;font-size:13px}
+.cost-row:last-child{border-bottom:none}
+.cost-row .lbl{flex:1;color:var(--ink-2)}
+.cost-row .val{font-weight:600;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:#EFE5D0;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red-2));transition:width .4s ease}
+.total-box{background: radial-gradient(120% 100% at 90% -10%, rgba(242,208,138,.28), transparent 55%), linear-gradient(135deg,#A52631,#6E1218); color:#FFF6E6;border-radius:14px;border:1px solid rgba(242,208,138,.35); box-shadow:0 8px 22px rgba(110,18,24,.32); padding:16px 14px;margin-top:13px;display:flex;align-items:center}
+.total-box .t-r{margin-left:auto;text-align:right;font-size:11.5px;opacity:.9;line-height:1.5}
+/* ---------- 景点库 ---------- */ .spot-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.spot{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 12px; display:flex;align-items:center;gap:10px;box-shadow:0 3px 10px rgba(96,42,20,.05);}
+.spot .info{flex:1;min-width:0}
+.spot .nm{font-size:13.5px;font-weight:600}
+.spot .meta{font-size:11px;color:var(--ink-3);margin-top:2px}
+.spot .tag{display:inline-block;font-size:10.5px;color:#8A5A12;background:#FDF2DA; border:1px solid #EFDCB2;border-radius:4px;padding:0 5px;margin-right:4px}
+.spot .p{font-size:13px;font-weight:700;color:var(--red);white-space:nowrap}
+.spot .p small{font-size:10px;font-weight:400;color:var(--ink-3)}
+.spot .add{font-size:11.5px;color:var(--red);border:1px solid var(--line);border-radius:8px; padding:5px 9px;background:#FDF8EC;white-space:nowrap}
+.city-title{font-size:12px;color:var(--red);font-weight:600;margin:14px 0 8px; display:flex;align-items:center;gap:8px}
+.city-title::after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---------- 参考 ---------- */ .ref-block{margin-bottom:16px}
+.ref-block h3{font-size:13.5px;margin:0 0 8px;color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:11.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:#F7EFDD;color:#7A5310;font-weight:600;white-space:nowrap}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ref-note{font-size:11px;color:var(--ink-3);margin-top:6px;line-height:1.7}
+/* ---------- 弹层 ---------- */ .mask{position:fixed;inset:0;background:rgba(30,15,12,.45);z-index:40; display:none;align-items:flex-end;justify-content:center;}
+.mask.on{display:flex}
+.sheet{background:var(--paper-2);width:100%;max-width:640px;max-height:86vh; border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden; box-shadow:0 -10px 40px rgba(60,20,15,.3);}
+.sheet-head{display:flex;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);}
+.sheet-head h3{margin:0;font-size:14.5px}
+.sheet-head .close{margin-left:auto;font-size:12px;color:var(--ink-3);padding:4px 8px}
+.sheet-body{padding:12px 14px calc(14px + var(--safe));overflow-y:auto;-webkit-overflow-scrolling:touch}
+.seg{display:flex;gap:6px;margin-bottom:12px;background:#EEE7D8;padding:4px;border-radius:10px}
+.seg button{flex:1;padding:6px;border-radius:7px;font-size:12.5px;color:var(--ink-2)}
+.pick{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line); border-radius:10px;background:#fff;margin-bottom:7px;text-align:left;width:100%;}
+.pick .info{flex:1;min-width:0}
+.pick .nm{font-size:13px;font-weight:600}
+.pick .meta{font-size:11px;color:var(--ink-3)}
+.pick .pr{font-size:12.5px;font-weight:700;color:var(--red);white-space:nowrap}
+.day-picker{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.day-picker button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-size:12.5px}
+.day-picker button small{display:block;font-size:10px;color:var(--ink-3)}
+textarea{width:100%;height:44vh;border:1px solid var(--line);border-radius:10px;padding:10px; font-size:12px;line-height:1.6;background:#fff;resize:none;font-family:inherit}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,14px); background:rgba(40,20,18,.9);color:#FFF3DF;font-size:12.5px; padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none; transition:.25s;z-index:50;max-width:80%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+/* ========================================================= 设计系统 v2 参考 ui-ux-pro-max：Nature Distilled（陶土/沙岩/奶油） + 中式编辑式排版；8dp 间距节奏、44dp 触控、语义化 token ========================================================= */ :root{/* 语义色 —— 中原土色 + 朱砂 */ --brand:#8C1F28; --brand-deep:#6C1017; --brand-bright:#AD2B33; --brand-tint:#F3E2D3; --accent:#A9551F; --gold:#C2963F; --gold-soft:#EFDFC0; --success:#1E6B37; --danger:#A8461F; --info:#25507A; --bg:#F6F1E4; --surface:#FFFDF8; --surface-2:#FBF6EB; --text:#201B16; --text-2:#4B433A; --text-3:#6E6459; --border:rgba(120,62,40,.18); --border-soft:rgba(120,62,40,.10); /* 间距 / 圆角 / 阴影 —— 统一节奏 */ --sp1:4px; --sp2:8px; --sp3:12px; --sp4:16px; --sp5:24px; --sp6:32px; --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:22px; --sh-1:0 1px 2px rgba(72,36,20,.06),0 2px 8px rgba(72,36,20,.05); --sh-2:0 2px 4px rgba(72,36,20,.05),0 8px 24px rgba(72,36,20,.09); --sh-3:0 12px 32px rgba(72,36,20,.18); /* 动效 —— 统一时长与缓动 */ --t-fast:140ms; --t-base:220ms; --t-slow:320ms; --ease:cubic-bezier(.2,.7,.2,1); --font-serif:"Songti SC","STSong","Noto Serif SC","SimSun","宋体",serif; --font-sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);}
+body{font-family:var(--font-sans); font-size:15px;line-height:1.6;color:var(--text); background: radial-gradient(120% 90% at 12% 0%, rgba(194,150,63,.10), transparent 46%), radial-gradient(100% 70% at 92% 12%, rgba(140,31,40,.055), transparent 48%), radial-gradient(120% 80% at 50% 100%, rgba(169,85,31,.05), transparent 55%), var(--bg); letter-spacing:.01em;}
+button, input, select, textarea{font-family:inherit}
+/* ---------- 顶栏 ---------- */ header{padding:calc(20px + var(--safe-t)) var(--sp4) var(--sp4); background: radial-gradient(120% 100% at 88% -20%, rgba(239,223,192,.28), transparent 58%), radial-gradient(80% 90% at -10% 120%, rgba(0,0,0,.3), transparent 62%), linear-gradient(140deg,#A52631,#7B151B 56%,#5B0D12); border-bottom:1px solid rgba(239,223,192,.28);}
+header::after{background: repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 1px,transparent 1px 8px), linear-gradient(180deg,transparent,rgba(0,0,0,.12));}
+header .auto{font-size:11px;padding:4px 10px;border-color:rgba(239,223,192,.45); background:rgba(0,0,0,.16);letter-spacing:.04em;}
+/* ---------- 主标签（分段控件 + 矢量图标） ---------- */ .tabs{gap:2px;padding:var(--sp1) var(--sp2) 6px; background:linear-gradient(180deg,rgba(255,253,248,.98),rgba(255,253,248,.9)); border-bottom:1px solid var(--border-soft); box-shadow:0 2px 10px rgba(72,36,20,.05);}
+.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px; min-height:52px;padding:6px 2px;border-radius:12px; font-size:11.5px;letter-spacing:.04em;color:var(--text-3); transition:background var(--t-base) var(--ease),color var(--t-base) var(--ease),transform var(--t-fast) var(--ease);}
+.tabs button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7; stroke-linecap:round;stroke-linejoin:round;opacity:.9;}
+.tabs button.on{color:var(--brand);font-weight:600;background:var(--brand-tint); box-shadow:inset 0 0 0 1px rgba(140,31,40,.18);}
+.tabs button.on svg{stroke-width:1.9}
+.tabs button:active{transform:scale(.94)}
+main{padding:var(--sp4) var(--sp3) calc(84px + var(--safe-b))}
+.page.on{animation:pageIn var(--t-base) var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ---------- 卡片 ---------- */ .card{padding:var(--sp4);margin-bottom:var(--sp4); border-radius:var(--r-lg);border:1px solid var(--border-soft); background:linear-gradient(180deg,#FFFEFB,var(--surface)); box-shadow:var(--sh-1);}
+.card h2 .hint{font-family:var(--font-sans);font-size:11.5px;letter-spacing:0;font-weight:400;color:var(--text-3)}
+/* ---------- 表单 ---------- */ .field{margin-bottom:var(--sp3)}
+.field > label{font-size:12.5px;letter-spacing:.03em;color:var(--text-2);font-weight:600;margin-bottom:6px}
+.chips{gap:var(--sp2)}
+.chip{min-height:44px;display:inline-flex;align-items:center;padding:0 16px; border-radius:999px;font-size:13.5px;background:#fff;border:1px solid var(--border); color:var(--text-2);letter-spacing:.02em; transition:background var(--t-base) var(--ease),color var(--t-base) var(--ease), border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
+input[type="date"],input[type="number"],input[type="text"],select{min-height:46px;padding:10px var(--sp3);font-size:14.5px; border-radius:var(--r-md);border:1px solid var(--border);background:#fff; transition:border-color var(--t-base) var(--ease),box-shadow var(--t-base) var(--ease);}
+.grid2,.grid3{gap:var(--sp2)}
+.stepper button{width:44px;height:44px;font-size:19px;color:var(--brand);background:#FCF6E8}
+.stepper span{font-size:15px;font-variant-numeric:tabular-nums}
+.trav-row{gap:var(--sp2);margin-bottom:10px}
+.trav-row .name{width:76px;font-size:13px;font-weight:500}
+.trav-row .note{font-size:11.5px;color:var(--text-3)}
+/* ---------- 车票方案 ---------- */ .plan-opt{padding:var(--sp3) var(--sp3) 13px;border-radius:var(--r-md);margin-bottom:10px; border-color:var(--border-soft);box-shadow:var(--sh-1); transition:box-shadow var(--t-base) var(--ease),border-color var(--t-base) var(--ease),background var(--t-base) var(--ease);}
+.plan-opt.on::before{width:3px;top:var(--sp3);bottom:var(--sp3)}
+.plan-opt .top b{font-size:14px;letter-spacing:.01em}
+.plan-opt .meta{font-size:12px;color:var(--text-3);margin-top:4px}
+.plan-opt .steps{font-size:12.5px;color:var(--text-2);margin-top:var(--sp2);line-height:1.75}
+.plan-opt .steps div{padding-left:16px}
+.plan-opt .steps div::before{left:3px;top:9px;width:5px;height:5px;background:var(--gold)}
+/* ---------- 日程 ---------- */ .day{border-radius:var(--r-lg);border-color:var(--border-soft);box-shadow:var(--sh-1);margin-bottom:var(--sp3)}
+.day-head{padding:var(--sp3);gap:10px; background:linear-gradient(100deg,#F8EFDA,#FDF8EE 58%,#FFFDF8); border-bottom:1px solid var(--border-soft);}
+.day-no{font-family:var(--font-serif);font-size:12px;padding:3px 9px;border-radius:6px;letter-spacing:.08em; background:linear-gradient(135deg,var(--brand-bright),var(--brand-deep)); box-shadow:0 2px 6px rgba(108,16,23,.3);}
+.day-date{font-size:13px;font-weight:600;color:var(--text-2);font-variant-numeric:tabular-nums}
+.day-head select{min-height:34px;height:34px;padding:2px 8px;font-size:12px;border-radius:var(--r-sm);margin-left:auto}
+.day-body{padding:var(--sp1) var(--sp3) 10px}
+.empty{font-size:12.5px;color:var(--text-3);padding:var(--sp4) 0}
+.item{padding:11px 0;gap:10px;border-bottom:1px solid var(--border-soft);align-items:center;}
+.item .ic{width:26px;height:26px;border-radius:7px;font-size:11px;font-weight:600; background:linear-gradient(160deg,var(--brand-bright),var(--brand));margin-top:0; box-shadow:0 2px 5px rgba(140,31,40,.18);}
+.item .nm{font-size:14px;font-weight:600;gap:var(--sp2);line-height:1.45}
+.item .nm .price{font-size:13px;color:var(--brand);font-variant-numeric:tabular-nums}
+.item .sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.item .sub.note{color:#8A6337}
+.item .ops{gap:2px}
+.item .ops button{width:38px;height:38px;border-radius:var(--r-sm);background:#F5EFE1;font-size:13px;color:var(--text-2)}
+.day-foot{gap:var(--sp2);padding:0 var(--sp3) var(--sp3)}
+.btn-add{min-height:44px;border-radius:var(--r-md);border:1px dashed rgba(140,31,40,.34); font-size:13px;background:#FDF8EC;font-weight:600;letter-spacing:.02em;}
+.day-sum{font-size:12px;color:var(--text-3);gap:6px}
+/* ---------- 查票 ---------- */ .train,.flight{border-radius:var(--r-md);padding:var(--sp3) 13px;margin-bottom:10px; border-color:var(--border-soft);box-shadow:var(--sh-1);background:#fff}
+.train .tno{font-size:15px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.train .tsta{font-size:14px}
+.train .ttime{font-size:14px;font-variant-numeric:tabular-nums}
+.train .tarr{font-size:12px}
+.train .plus{font-size:11px}
+.seat{font-size:11px;padding:2px 7px;border-radius:6px}
+.train .ops2 button,.flight .fops button{min-height:40px;padding:0 14px;font-size:12.5px;border-radius:var(--r-sm);font-weight:500}
+.train .price-line{font-size:12.5px}
+.tbadge{font-size:10.5px;padding:2px 6px}
+.flight .froute{font-size:14px}
+.flight .fdur{font-size:12px}
+.flight .fprice{font-size:13px;font-variant-numeric:tabular-nums}
+.flight .fmeta{font-size:12px}
+.cmp{font-size:12px}
+.cmp th,.cmp td{padding:9px 6px;border-bottom:1px solid var(--border-soft)}
+.cmp th{font-size:11.5px}
+/* ---------- 底部操作 ---------- */ .fab-bar{background:linear-gradient(180deg,rgba(246,241,228,.82),rgba(246,241,228,.97)); backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px); border-top:1px solid var(--border-soft); box-shadow:0 -6px 20px rgba(72,36,20,.08); padding:10px var(--sp3) calc(10px + var(--safe-b)); gap:var(--sp2);}
+.fab-bar button{min-height:48px;border-radius:var(--r-md);font-size:14px;letter-spacing:.04em; transition:transform var(--t-fast) var(--ease),box-shadow var(--t-base) var(--ease);}
+.fab-bar button:active{transform:scale(.97)}
+.btn-ghost{background:#fff;border-color:var(--border);color:var(--brand)}
+/* ---------- 费用 ---------- */ .cost-row{padding:11px 0;font-size:13.5px;border-bottom:1px solid var(--border-soft);align-items:baseline}
+.cost-row .val{font-variant-numeric:tabular-nums;font-size:14px}
+.bar i{transition:width var(--t-slow) var(--ease)}
+.total-box{border-radius:var(--r-lg);padding:18px var(--sp4);margin-top:var(--sp4); box-shadow:0 10px 26px rgba(108,16,23,.28);}
+.total-box .t-n{font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* ---------- 景点库 ---------- */ .spot-grid{gap:10px}
+.spot{border-radius:var(--r-md);padding:var(--sp3);gap:var(--sp3); border-color:var(--border-soft);box-shadow:var(--sh-1); transition:box-shadow var(--t-base) var(--ease),transform var(--t-fast) var(--ease);}
+.spot:active{transform:scale(.99)}
+.spot .nm{font-size:14px;letter-spacing:.01em}
+.spot .meta{font-size:11.5px;margin-top:3px;line-height:1.55}
+.spot .tag{font-size:11px;padding:1px 6px;border-radius:5px;border-color:#EBD8AC;color:#7E5A14}
+.spot .p{font-size:14px;font-variant-numeric:tabular-nums}
+.spot .p small{font-size:10.5px}
+.spot .add{min-height:38px;padding:0 13px;border-radius:var(--r-sm);font-size:12.5px; border-color:rgba(140,31,40,.24);background:#FDF6E7;font-weight:600;}
+.city-title{font-family:var(--font-serif);font-size:13.5px;font-weight:700;letter-spacing:.1em; margin:var(--sp5) 0 var(--sp2);gap:var(--sp2);color:var(--brand);}
+.city-title:first-child{margin-top:0}
+.city-title::before{content:"";width:5px;height:5px;border-radius:1px;background:var(--gold);transform:rotate(45deg)}
+/* ---------- 参考 ---------- */ table{font-size:12.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--border-soft)}
+thead th{background:#F7EFDD;color:#7A5310;font-size:11.5px;letter-spacing:.04em}
+.ref-block h3{font-family:var(--font-serif);font-size:14px;letter-spacing:.08em}
+.ref-note{font-size:12px;color:var(--text-3);line-height:1.75}
+/* ---------- 弹层 ---------- */ .mask{background:rgba(32,16,12,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.sheet{border-radius:var(--r-xl) var(--r-xl) 0 0;box-shadow:var(--sh-3)}
+.sheet::before{content:"";display:block;width:40px;height:4px;border-radius:2px; background:rgba(120,62,40,.22);margin:8px auto 0}
+.sheet-head{padding:var(--sp3) var(--sp4);border-bottom:1px solid var(--border-soft)}
+.sheet-head h3{font-family:var(--font-serif);font-size:16px;letter-spacing:.06em}
+.sheet-head .close{font-size:12.5px;color:var(--text-3);min-height:40px;padding:0 10px}
+.sheet-body{padding:var(--sp3) var(--sp4) calc(var(--sp4) + var(--safe-b))}
+.seg{padding:3px;border-radius:var(--r-md);background:#EDE5D6;gap:3px}
+.seg button{min-height:38px;border-radius:9px;font-size:13px}
+.seg button.on{background:#fff;color:var(--brand);font-weight:600;box-shadow:var(--sh-1)}
+.pick{padding:10px var(--sp3);border-radius:var(--r-md);margin-bottom:var(--sp2);min-height:56px}
+.pick .nm{font-size:13.5px}
+.pick .meta{font-size:11.5px}
+.pick .pr{font-size:13px;font-variant-numeric:tabular-nums}
+.day-picker{gap:var(--sp2)}
+.day-picker button{min-height:52px;min-width:64px;border-radius:var(--r-md);font-size:13.5px;padding:8px 12px}
+.day-picker button small{font-size:10.5px;margin-top:1px}
+textarea{border-radius:var(--r-md);font-size:12.5px;height:42vh;padding:var(--sp3)}
+.toast{font-size:13px;padding:11px 18px;border-radius:999px; background:rgba(32,22,18,.92);backdrop-filter:blur(6px); box-shadow:0 8px 24px rgba(40,20,15,.3)}
+/* ---------- 无障碍 / 自适应 ---------- */ @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important; transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media (max-width:360px){header h1{font-size:21px}.tabs button{font-size:10.5px;min-height:48px}main{padding-left:10px;padding-right:10px}.item .ops button{width:34px;height:34px}}
+@media (min-height:640px) and (orientation:landscape){.sheet{max-height:92vh}main{padding-bottom:calc(72px + var(--safe-b))}}
+/* ========================================================= 平板 / 桌面适配：内容限宽居中，宽屏改双列，避免整页拉伸 ========================================================= */ @media (min-width:720px){main{max-width:792px;margin:0 auto;padding:var(--sp4) var(--sp4) calc(84px + var(--safe-b))} header .row,header .tagline{max-width:792px;margin-left:auto;margin-right:auto} .tabs{padding-left:max(8px,calc((100% - 900px)/2));padding-right:max(8px,calc((100% - 900px)/2))} .fab-bar{padding-left:max(12px,calc((100% - 792px)/2));padding-right:max(12px,calc((100% - 792px)/2))} /* 宽屏下横向铺满的表单控件收窄，避免"一根细线拉到底" */ .field input[type="date"]{max-width:240px} .card .stepper{max-width:210px;flex:0 0 210px} .trav-row .stepper{max-width:190px;flex:0 0 190px}}
+@media (min-width:1080px){main{max-width:1152px}header .row,header .tagline{max-width:1152px}.fab-bar{padding-left:max(12px,calc((100% - 1152px)/2));padding-right:max(12px,calc((100% - 1152px)/2))}/* 行程页：左侧设置常驻，右侧日程流；"没思路"卡通栏 */ #page-plan.on{display:grid;grid-template-columns:minmax(340px,430px) minmax(0,1fr); column-gap:18px;align-items:start;}#page-plan > .card:nth-child(1){grid-column:1;grid-row:1}#page-plan > .card:nth-child(2){grid-column:1;grid-row:2}#daysWrap{grid-column:2;grid-row:1 / span 2;min-width:0}#page-plan > .card:nth-child(4){grid-column:1 / -1;grid-row:3}/* 景点库、查票结果双列，宽屏不浪费横向空间 */ .spot-grid{grid-template-columns:1fr 1fr}#qResults{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}#page-ticket > .card{max-width:none}.cmp{max-width:820px}}
+/* ========================================================= 最终版式：素纸墨线（参考 One Page Love: Scout Graphics / WeekSync） 象牙纸底 · 1px 发丝线 · 朱砂只做强调 · 衬线标题 + 等距小标签 ========================================================= */ :root{--bg:#FAF8F1; --surface:#FFFEFB; --surface-2:#F8F5EA; --text:#1B1917; --text-2:#463F36; --text-3:#6C6357; --border:rgba(28,26,23,.20); --border-soft:rgba(28,26,23,.11); --brand:#8C1F28; --brand-deep:#7A161D; --brand-bright:#8C1F28; --brand-tint:#F7EAE6; --gold:#A9834B; --gold-soft:#E7DCC6; --r-sm:2px; --r-md:3px; --r-lg:5px; --r-xl:10px; --sh-1:none; --sh-2:none; --sh-3:0 -8px 28px rgba(28,26,23,.16);}
+body{background:var(--bg); font-size:15px;letter-spacing:.015em;}
+::selection{background:rgba(140,31,40,.14)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:1px}
+/* ---------- 顶栏：纸底 + 朱砂标题 ---------- */ header{background:var(--bg);color:var(--text);border-bottom:1px solid var(--border); padding:calc(22px + var(--safe-t)) 16px 14px;}
+header::after{display:none}
+header .wm{font-size:100px;top:-12px;right:2px;color:rgba(140,31,40,.045);}
+header h1{font-family:var(--font-serif);font-size:27px;letter-spacing:.16em;font-weight:700; color:var(--brand);line-height:1.3;}
+header .tagline{color:var(--text-3);font-size:10.5px;letter-spacing:.24em;margin-top:6px;}
+header .auto{color:var(--text-3);border:1px solid var(--border);background:transparent; border-radius:1px;letter-spacing:.1em;font-size:10px;padding:3px 8px;}
+/* ---------- 标签栏：细线 + 下划线选中 ---------- */ .tabs{background:rgba(250,248,241,.97);border-bottom:1px solid var(--border); box-shadow:none;gap:0;}
+.tabs button{position:relative;border-radius:0;font-size:11.5px;letter-spacing:.1em; color:var(--text-3);background:transparent; flex:1 1 0;min-width:0;padding-left:0;padding-right:0;}
+.tabs button.on{background:transparent;box-shadow:none;color:var(--brand);}
+.tabs button.on::after{content:"";position:absolute;left:28%;right:28%;bottom:2px;height:2px; background:var(--brand);}
+.tabs button svg{stroke-width:1.6}
+/* ---------- 卡片：发丝边框，无阴影 ---------- */ .card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg); box-shadow:none;padding:16px;}
+.card h2{font-family:var(--font-serif);font-size:14px;font-weight:600; letter-spacing:.14em;color:var(--text-2);gap:10px;margin:0 0 14px;}
+.card h2::before{width:16px;height:1px;border-radius:0;background:var(--brand); align-self:center;flex:0 0 16px;}
+.card h2 .hint{font-size:10.5px;letter-spacing:.06em;color:var(--text-3)}
+/* ---------- 表单与选项 ---------- */ .field > label{font-size:11.5px;letter-spacing:.14em;color:var(--text-3);font-weight:500}
+.chip{border-radius:1px;background:transparent;border:1px solid var(--border); font-size:12.5px;letter-spacing:.06em;color:var(--text-2);min-height:42px;}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#FFFBF4; box-shadow:none;font-weight:500;}
+input[type="date"],input[type="number"],input[type="text"],select{border-radius:1px;border-color:var(--border);background:#fff;}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 2px rgba(140,31,40,.10);}
+.stepper{border-radius:1px;border-color:var(--border);background:#fff}
+.stepper button{background:transparent;color:var(--brand);font-size:18px}
+.seg{border-radius:1px}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:none;border-radius:1px}
+/* ---------- 车票方案 ---------- */ .plan-opt{border:1px solid var(--border-soft);border-radius:var(--r-md);background:transparent; box-shadow:none;padding:13px 14px 12px;}
+.plan-opt.on{border-color:var(--brand);background:var(--surface); box-shadow:none;}
+.plan-opt.on::before{width:2px;background:var(--brand)}
+.plan-opt .pill{border-radius:1px;background:transparent;border:1px solid var(--border); color:var(--text-3);font-size:10px;letter-spacing:.08em;padding:2px 6px;}
+.plan-opt .pill.red{background:transparent;border-color:var(--brand);color:var(--brand)}
+.plan-opt .steps div::before{background:var(--brand);width:4px;height:4px}
+/* ---------- 日程 ---------- */ .day{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--r-lg); box-shadow:none;}
+.day-head{background:transparent;border-bottom:1px solid var(--border-soft);padding:12px 14px;}
+.day-no{background:transparent;border:1px solid var(--brand);color:var(--brand); border-radius:1px;box-shadow:none;font-size:11px;letter-spacing:.12em;padding:2px 8px;}
+.day-date{font-family:var(--font-serif);font-size:13px;letter-spacing:.04em}
+.day-head select{min-height:32px;height:32px;border-radius:1px;font-size:11.5px}
+.item{border-bottom:1px solid var(--border-soft)}
+.item .ic{background:transparent;color:var(--brand);border:1px solid var(--brand); border-radius:1px;box-shadow:none;font-size:10.5px;font-weight:500;}
+.item .ic.leg{background:transparent;color:#5F6E49;border-color:#5F6E49}
+.item .ic.custom{background:transparent;color:#8A6A34;border-color:#8A6A34}
+.item .nm{font-size:13.5px;font-weight:500}
+.item .nm .price{font-size:12.5px;color:var(--brand)}
+.item .sub{font-size:11.5px;letter-spacing:.02em}
+.item .ops button{background:transparent;border:1px solid var(--border-soft);border-radius:1px; color:var(--text-2);}
+.btn-add{border:1px dashed var(--border);background:transparent;border-radius:var(--r-md); color:var(--text-2);font-weight:500;letter-spacing:.12em;font-size:12px;}
+.day-sum{font-size:11.5px;letter-spacing:.04em}
+/* ---------- 查票 ---------- */ .train,.flight{background:#fff;border:1px solid var(--border-soft);border-radius:var(--r-md);box-shadow:none;}
+.seat{border-radius:1px;background:transparent;border:1px solid var(--border-soft); color:var(--text-3);}
+.seat.has{background:transparent;border-color:var(--border);color:#3C5233}
+.seat.none{background:transparent;border-color:var(--border-soft);color:#8A5B47}
+.train .ops2 button,.flight .fops button{border-radius:1px}
+.tbadge{border-radius:1px;letter-spacing:.06em;background:transparent!important; border:1px solid var(--border-soft);font-weight:500;}
+/* ---------- 底部操作 ---------- */ .fab-bar{background:rgba(250,248,241,.96);border-top:1px solid var(--border);box-shadow:none; backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.fab-bar button{border-radius:1px;letter-spacing:.14em;font-size:13px}
+.btn-main{background:var(--brand);color:#FFFBF4;box-shadow:none}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+/* ---------- 费用 ---------- */ .cost-row{border-bottom:1px solid var(--border-soft);font-size:13px;letter-spacing:.03em}
+.cost-row .val{font-family:var(--font-serif);font-size:14px}
+.bar{height:2px;border-radius:0;background:#EDE7D9;margin-top:7px}
+.bar i{background:var(--brand)}
+.total-box{border:1px solid var(--brand);background:transparent;border-radius:var(--r-md); box-shadow:none;padding:16px;color:var(--text);}
+.total-box .t-l{font-size:10.5px;letter-spacing:.16em;color:var(--text-3);opacity:1}
+.total-box .t-n{font-family:var(--font-serif);font-size:34px;font-weight:700;color:var(--brand); text-shadow:none;letter-spacing:.01em;}
+.total-box .t-r{font-size:10.5px;letter-spacing:.06em;color:var(--text-3);opacity:1}
+/* ---------- 景点库 / 弹层 ---------- */ .spot{background:#fff;border:1px solid var(--border-soft);border-radius:var(--r-md);box-shadow:none;}
+.city-title{letter-spacing:.16em;font-size:11.5px;color:var(--text-3)}
+.city-title::after{background:var(--border-soft)}
+.sheet{border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--surface)}
+.sheet-head{border-bottom:1px solid var(--border-soft)}
+.toast{border-radius:1px;background:rgba(27,25,23,.92);color:#FFFBF4;letter-spacing:.08em}
+@media (max-width:719px){/* 手机窄屏：日期控件含原生最小宽度，容易把两列网格撑破 */ .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2 > *{min-width:0}input[type="date"]{width:100%;max-width:100%;min-width:0}.stepper{min-width:0}.chips{flex-wrap:wrap}}
+@media (min-width:720px){header{padding-top:26px}header h1{font-size:30px}}
+@media (hover:hover){.card:hover{border-color:var(--border)}.chip:hover:not(.on){border-color:var(--brand);color:var(--brand)}.spot:hover{border-color:var(--border)}.plan-opt:hover{border-color:var(--border)}.tabs button:hover:not(.on){color:var(--text)}.fab-bar button:hover{opacity:.92}.item .ops button:hover{border-color:var(--border);color:var(--brand)}}
+/* ========================================================= 排版系统 · 宋体标题 + 系统无衬线正文 参考 One Page Love：Specia1ne / WeekSync / Kern Society 只用一到两种字族， 层级靠字号、字重、字距与数字对齐，而不是靠堆砌字体 ========================================================= */ :root{/* 标题：宋体（书卷气，承担情绪）；正文：系统黑体（承担阅读） */ --font-serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC", "Noto Serif CJK SC","SimSun","宋体",serif; --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC", "Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif; --track-label:.16em; /* 10–11px 小标签：字距放宽 */ --track-head:.14em; /* 15px 卡片标题 */ --track-display:.12em; /* 28px+ 展示级：字号越大字距越紧 */}
+body{font-family:var(--font-sans); font-size:15px;line-height:1.7;letter-spacing:.012em; font-kerning:normal;text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased;}
+/* 标题统一 600，避免宋体合成粗体过重；字距随字号收紧 */ header h1{font-size:30px;font-weight:600;letter-spacing:var(--track-display)}
+.sheet-head h3,.ref-block h3{font-weight:600;letter-spacing:.08em}
+.day-date{letter-spacing:.04em}
+/* 数字等宽：票价、车次、时刻、金额竖向对齐（参考 WeekSync 的数据排版） */ .total-box .t-n,.cost-row .val,.train .tno,.train .ttime,.train .tarr, .day-sum,.item .nm .price,.seat,.plan-opt .meta,.plan-opt .pill,.flight .fprice{font-variant-numeric:tabular-nums;}
+/* 小型标签：放宽字距 + 收敛颜色，制造"编辑体"的层次分隔 */ header .tagline,.field > label,.total-box .t-l,.total-box .t-r, .plan-opt .pill,.city-title{letter-spacing:var(--track-label)}
+.tabs button{letter-spacing:.12em}
+/* 标签栏折叠时这个徽标会逐帧位移，模糊滤镜一并去掉 */ .dock > header .auto{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* ========================================================= 顶栏折叠：往下划时标题区随滚动收回，标签栏常驻 --hp 由脚本按滚动进度写入（0 展开 / 1 收起） ========================================================= */ .dock{position:sticky;top:0;z-index:30; background:var(--bg);}
+.dock > header{position:relative;z-index:1; height:auto;overflow:hidden; padding-top:calc((22px + var(--safe-t)) * (1 - var(--hp,0))); padding-bottom:calc(20px * (1 - var(--hp,0)));}
+/* 标题整体上移，透明度先一步退场，避免"一刀切"的生硬感。 只位移不缩放：缩放会让文字每帧重新栅格化，滚动时发虚 */ .dock > header > *{transform:translateY(calc(var(--hp,0) * -18px)); transform-origin:left center;}
+.dock > header .row, .dock > header .tagline{opacity:calc(1 - var(--hp,0) * 1.3);}
+.dock .tabs{position:relative;top:auto;z-index:2; background:var(--bg); /* 标签栏现在是常驻吸顶的，底色已不透明； 保留 backdrop-filter 会让 WebView 每帧重算模糊，滚动时顶部发闪 */ backdrop-filter:none;-webkit-backdrop-filter:none;}
+/* 关掉滚动锚定：顶栏高度每帧变化会触发浏览器的锚定补偿， 补偿又改动 scrollTop，形成来回拉扯 → 顶部闪烁 */ html,body{overflow-anchor:none}
+@media (prefers-reduced-motion:reduce){.dock > header > *{transform:none}}
+/* ========================================================= 新增功能层：景点搜索 / 每日强度 / 一键导航 / 导出图片 样式集中在此段，后续整体改 UI 时只动这里即可 ========================================================= */ /* ---- 景点搜索框 ---- */ .spot-search{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.spot-search input{flex:1;min-width:0;height:36px;padding:0 12px; font-family:var(--font-sans);font-size:13px;letter-spacing:.02em;color:var(--text); background:transparent;border:1px solid var(--border);border-radius:var(--r-sm); outline:none;-webkit-appearance:none;}
+.spot-search input::placeholder{color:var(--text-3);letter-spacing:.06em}
+.spot-search input:focus{border-color:var(--brand)}
+.spot-search .clear{height:36px;padding:0 10px;font-size:11.5px;letter-spacing:.1em; color:var(--text-3);background:transparent; border:1px solid var(--border-soft);border-radius:var(--r-sm);}
+.spot-empty{padding:28px 12px;text-align:center; font-size:12px;letter-spacing:.06em;color:var(--text-3);}
+/* ---- 景点卡片内的导航小按钮（放在 meta 行尾，不占额外横向空间）---- */ .spot .meta .nav{display:inline-block;margin-left:6px;padding:0 6px;height:18px;line-height:16px; font-family:var(--font-sans);font-size:10.5px;letter-spacing:.08em; color:var(--text-3);background:transparent; border:1px solid var(--border-soft);border-radius:3px;vertical-align:1px;}
+.spot .meta .nav:active{color:var(--brand);border-color:var(--border)}
+/* ---- 每日强度提示 ---- */ .day-foot{flex-wrap:wrap}
+.day-load{flex:0 0 100%;margin-top:-2px;font-size:11px;letter-spacing:.04em;color:var(--text-3)}
+.day-load.warn{color:#A8741A}
+.day-load.over{color:var(--brand)}
+/* ---- 导出行程图片 ---- */ .export-img{display:none;margin-top:12px}
+.export-img.on{display:block}
+.export-img img{width:100%;display:block;border:1px solid var(--border-soft);border-radius:var(--r-sm);}
+.export-img .hint{margin-top:6px;text-align:center;font-size:11px;letter-spacing:.06em;color:var(--text-3);}
+/* ---- 行程总览条 ---- */ .trip-summary{display:flex;padding:0;overflow:hidden}
+.trip-summary .sum{flex:1;min-width:0;padding:13px 4px;text-align:center; border-right:1px solid var(--border-soft);}
+.trip-summary .sum:last-child{border-right:none}
+.trip-summary .sum b{display:block;font-family:var(--font-serif);font-size:18px;font-weight:700; line-height:1.2;color:var(--text);font-variant-numeric:tabular-nums; white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.trip-summary .sum span{display:block;margin-top:3px;font-size:10px;letter-spacing:.14em;color:var(--text-3);}
+.trip-summary .sum.hi b{color:var(--brand)}
+/* ---- 景点库：已加入徽章 ---- */ .spot .nm .joined{display:inline-block;margin-left:6px;padding:0 5px;height:17px;line-height:15px; font-family:var(--font-sans);font-size:10px;font-weight:400;letter-spacing:.04em; color:var(--brand);border:1px solid var(--brand);border-radius:2px;vertical-align:1px;}
+/* ---- 每日备注 ---- */ .day-note{padding:0 var(--sp3)}
+.day-note input{width:100%;height:32px;padding:0 2px; font-family:var(--font-sans);font-size:12px;letter-spacing:.02em;color:var(--text-2); background:transparent;border:none;border-bottom:1px dashed var(--border-soft); outline:none;-webkit-appearance:none;}
+.day-note input::placeholder{color:var(--text-3);letter-spacing:.04em}
+.day-note input:focus{border-bottom-color:var(--brand)}
+/* ---- 每天：清空这天 ---- */ .day-head .day-x{flex:0 0 auto;height:30px;padding:0 8px;margin-left:6px; font-family:var(--font-sans);font-size:11px;letter-spacing:.04em; color:var(--text-3);background:transparent; border:1px solid var(--border-soft);border-radius:var(--r-sm);}
+.day-head .day-x:active{color:var(--brand);border-color:var(--border)}
+/* ---- 查票页：运行环境状态 ---- */ .q-env{margin:-4px 0 11px;font-size:11.5px;line-height:1.5; letter-spacing:.03em;color:#5F7A4B;}
+.q-env.bad{color:var(--brand)}
+/* ---- 中转方案 ---- */ .xfer-card{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:10px;background:#fff}
+.xfer-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-2);margin-bottom:8px;gap:8px}
+.xfer-top b{color:var(--brand);font-size:12.5px;font-weight:600;white-space:nowrap}
+.xfer-top span{text-align:right;font-variant-numeric:tabular-nums}
+.xfer-leg{display:flex;align-items:baseline;gap:7px;font-size:13px;padding:3px 0;flex-wrap:wrap}
+.xfer-leg .xc{color:var(--brand);font-weight:600;font-variant-numeric:tabular-nums}
+.xfer-leg .xt{font-variant-numeric:tabular-nums;color:var(--text)}
+.xfer-leg .xs{color:var(--text-2);font-size:11.5px}
+.xfer-wait{font-size:11.5px;color:#8A6A3A;letter-spacing:.02em;margin:2px 0 2px 4px;padding:2px 0 2px 10px;border-left:1px dashed var(--border-soft)}
+/* ---- toast 撤销按钮 ---- */ .toast.has-act{display:flex;align-items:center;gap:12px}
+.toast .toast-act{flex:0 0 auto;padding:2px 9px;font-family:var(--font-sans);font-size:12px;letter-spacing:.06em; color:#F6E7C8;background:rgba(246,231,200,.16);border:1px solid rgba(246,231,200,.42); border-radius:3px;}
+/* ========================================================= 整体精修层 只调整色彩 / 边框 / 圆角 / 字距 / 间距，不改动布局结构； 刻意不使用阴影与模糊，避免滚动时重绘导致卡顿。 ========================================================= */ /* 卡片：纸面比底色略亮，边框更柔，标题带朱砂短标记 */ .card{background:#FFFDF8; border:1px solid rgba(28,26,23,.12); border-radius:6px; padding:16px 15px; margin-bottom:12px;}
+.card h2{position:relative; font-family:var(--font-serif); font-size:15.5px;font-weight:600;letter-spacing:.13em; padding:0 0 9px 11px; margin:0 0 12px; border-bottom:1px solid rgba(28,26,23,.09);}
+.card h2::before{content:"";position:absolute;left:0;top:.28em; width:3px;height:13px;border-radius:1px;background:var(--brand);}
+.card h2 .hint{font-family:var(--font-sans);font-size:10.5px;letter-spacing:.1em}
+/* 表单：统一边框、底色与聚焦态 */ .field input,.field select{border-radius:3px; border:1px solid rgba(28,26,23,.16); background:#FFFEFB; transition:border-color .16s ease,background .16s ease;}
+.field input:focus,.field select:focus{border-color:var(--brand);background:#FFFFFF;}
+.field > label{font-size:11px;letter-spacing:.14em;color:var(--text-3)}
+/* 主按钮：朱砂实底，按下微沉 */ .btn-main{border-radius:3px;letter-spacing:.14em;font-weight:600; transition:background .16s ease,transform .08s ease;}
+.btn-main:active{background:var(--brand-deep);transform:translateY(1px)}
+/* 标签：方形感，选中沿用朱砂 */ .chip{border:1px solid rgba(28,26,23,.14);border-radius:2px; color:var(--text-2);letter-spacing:.04em; transition:background .16s ease,border-color .16s ease,color .16s ease;}
+.chip.on{border-color:var(--brand)}
+/* 列表分隔更细，卡片描边统一 */ .item{border-bottom-color:rgba(28,26,23,.08)}
+.day,.spot,.train,.flight{border-color:rgba(28,26,23,.10)}
+/* 顶栏与底部操作条 */ header h1{font-size:26px;letter-spacing:.15em}
+header .tagline{color:#857B6C}
+.fab-bar{border-top-color:rgba(28,26,23,.12)}
+/* 顶部汇总：数字用宋体放大，标签收敛为小字距 */ .total-box .t-n{font-family:var(--font-serif);font-size:23px;font-weight:600;letter-spacing:.01em;}
+.total-box .t-l{font-size:10.5px;letter-spacing:.16em;color:var(--text-3)}
+/* 行程操作：由固定底栏改为内容区内的一行按钮 */ .plan-actions{display:flex;gap:8px;margin:0 0 12px}
+.plan-actions button{flex:1 1 0;width:0;min-width:0;height:40px;border-radius:3px; font-size:13px;letter-spacing:.12em;}
+/* 底栏移除后不再需要为它预留底部空间 */ main{padding-bottom:calc(24px + var(--safe-b))}
+/* 滚动条 */ ::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-thumb{background:rgba(28,26,23,.18);border-radius:3px}
+</style>
+</head>
+<body>
+
+<div class="dock" id="dock">
+<header>
+  <div class="wm">豫</div>
+  <div class="row">
+    <h1>豫你同行</h1>
+    <span class="auto" id="autoState">已保存</span>
+  </div>
+  <div class="tagline">一纸行程 · 走遍中原二十一城</div>
+</header>
+
+<div class="tabs">
+  <button class="on" data-tab="plan" aria-label="行程">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.6"/><path d="M9 19h8.4a3.4 3.4 0 0 0 0-6.8H6.6a3.4 3.4 0 0 1 0-6.8H15"/><circle cx="18" cy="5.4" r="2.6"/></svg>
+    <span>行程</span>
+  </button>
+  <button data-tab="spots" aria-label="景点库">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+    <span>景点库</span>
+  </button>
+  <button data-tab="ticket" aria-label="查票">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>
+    <span>查票</span>
+  </button>
+  <button data-tab="cost" aria-label="费用">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7V5a1 1 0 0 0-1-1H4a1 1 0 0 0 0 20h15a1 1 0 0 0 1-1v-2"/><path d="M21 7H7a3 3 0 0 0 0 6h14a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Z"/><circle cx="17.5" cy="10" r="1"/></svg>
+    <span>费用</span>
+  </button>
+  <button data-tab="ref" aria-label="参考">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg>
+    <span>参考</span>
+  </button>
+</div>
+</div>
+
+<main>
+
+  <!-- ============ 行程 ============ -->
+  <section class="page on" id="page-plan">
+
+    <div class="card trip-summary" id="tripSummary"></div>
+
+    <div class="plan-actions">
+      <button class="btn-ghost" id="btnExport">导出文本</button>
+      <button class="btn-main" id="btnAddDay">加一天</button>
+    </div>
+
+    <div class="card">
+      <h2>出行设置 <span class="hint">改了自动保存</span></h2>
+
+      <div class="field">
+        <label>从哪出发</label>
+        <div class="chips" id="originChips"></div>
+      </div>
+
+      <div class="grid2 field">
+        <div>
+          <label>出发日期</label>
+          <input type="date" id="startDate" />
+        </div>
+        <div>
+          <label>住几晚</label>
+          <div class="stepper">
+            <button data-nights="-1">−</button>
+            <span id="nightsVal">7</span>
+            <button data-nights="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>同行人数</label>
+        <div class="trav-row">
+          <span class="name">成人</span>
+          <div class="stepper"><button data-trav="adult:-1">−</button><span id="tAdult">2</span><button data-trav="adult:1">+</button></div>
+          <span class="note">全价票</span>
+        </div>
+        <div class="trav-row">
+          <span class="name">儿童</span>
+          <div class="stepper"><button data-trav="child:-1">−</button><span id="tChild">1</span><button data-trav="child:1">+</button></div>
+          <span class="note">1.4m 以下多数免票</span>
+        </div>
+        <div class="trav-row">
+          <span class="name">老人</span>
+          <div class="stepper"><button data-trav="senior:-1">−</button><span id="tSenior">2</span><button data-trav="senior:1">+</button></div>
+          <span class="note">60 岁以上多数免票</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>车票方案 <span class="hint" id="planHint">选一个，计入费用</span></h2>
+      <div id="planOpts"></div>
+      <div class="field" style="margin-top:10px">
+        <label style="display:flex;align-items:center;gap:8px">
+          <input type="checkbox" id="roundTrip" style="width:auto" checked />
+          按往返计价（返程同价）
+        </label>
+      </div>
+    </div>
+
+    <div id="daysWrap"></div>
+
+    <div class="card" style="background:#FDF8EC;border-style:dashed">
+      <h2 style="margin-bottom:6px">没思路？</h2>
+      <div style="font-size:12px;color:var(--ink-2);margin-bottom:10px">
+        载入一份 8 天模板（南阳 → 内乡 → 洛阳 → 少林 → 开封），之后随便改、随便删。
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn-ghost" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--red)" id="loadTemplate">载入模板</button>
+        <button class="btn-ghost" style="flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-3)" id="clearAll">清空行程</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 景点库 ============ -->
+  <section class="page" id="page-spots">
+    <div class="card" style="padding:11px 12px">
+      <div class="spot-search">
+        <input type="search" id="spotSearch" placeholder="搜索景点 / 城市 / 标签" autocomplete="off" />
+        <button class="clear" id="spotSearchClear" style="display:none">清除</button>
+      </div>
+      <div class="chips" id="spotFilter"></div>
+    </div>
+    <div id="spotList"></div>
+    <p class="ref-note" style="padding:0 4px">
+      票价为门市参考价；60 岁以上、1.4 米以下是否免票以景区公告为准，费用页已按常见政策估算。
+    </p>
+  </section>
+
+  <!-- ============ 查票 ============ -->
+  <section class="page" id="page-ticket">
+    <div class="card">
+      <h2>12306 实时查票 <span class="hint">仅本页联网</span></h2>
+      <div class="q-env" id="qEnv"></div>
+      <div class="grid2 field">
+        <div><label>出发站</label><input type="text" id="qFrom" placeholder="如：鹰潭" /></div>
+        <div><label>到达站</label><input type="text" id="qTo" placeholder="如：内乡" /></div>
+      </div>
+      <div class="grid2 field">
+        <div><label>乘车日期</label><input type="date" id="qDate" /></div>
+        <div><label>&nbsp;</label><button class="btn-main" id="btnQuery" style="width:100%;padding:9px;border-radius:10px">查 询</button></div>
+      </div>
+      <label style="font-size:12px;color:var(--ink-2);display:block;margin-bottom:5px">常用线路</label>
+      <div class="chips" id="quickChips"></div>
+      <label style="font-size:12px;color:var(--ink-2);display:block;margin:10px 0 5px">车次类型</label>
+      <div class="chips" id="trainFilter">
+        <button class="chip on" data-tf="all">全部</button>
+        <button class="chip" data-tf="hs">高铁 / 动车</button>
+        <button class="chip" data-tf="slow">普速（绿皮）</button>
+      </div>
+      <div class="ref-note" id="qStatus" style="margin-top:10px"></div>
+    </div>
+    <div id="qResults"></div>
+
+    <div class="card">
+      <h2>机票 <span class="hint">参考 + 实时查询</span></h2>
+      <div id="flightList"></div>
+      <div class="ref-note" style="margin:0">
+        机票价格随时浮动，<b>春节前后涨幅最大</b>，越早订越便宜；上饶、温州、南昌都有飞郑州的直飞航班，<b>没有直飞南阳</b>的航线。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-bottom:6px">三种方式怎么选</h2>
+      <table class="cmp">
+        <tr><th>方式</th><th>门到门用时</th><th>人均</th><th>适合</th></tr>
+        <tr><td>飞机</td><td>6—8 小时<br />（含中转郑州）</td><td>¥600—1000</td><td>时间紧、行李少，能接受中转与天气延误</td></tr>
+        <tr><td>高铁</td><td>约 9—10 小时</td><td>¥480—560</td><td>白天走、当天到南阳东，老人小孩更舒服</td></tr>
+        <tr><td>普速（绿皮）</td><td>约 20—23 小时<br />卧铺睡一晚</td><td>硬卧 ¥200—300</td><td>省钱、直达内乡站，不必反复换乘</td></tr>
+      </table>
+      <div class="ref-note" style="margin:9px 0 0">
+        带老人小孩优先考虑<b>高铁当天到</b>；预算优先且不赶时间，<b>普速夜车卧铺直达内乡</b>最省心；只有时间特别紧才选飞机，且要预留郑州到南阳的 2—3 小时接驳。
+      </div>
+    </div>
+
+    <div class="card" style="background:#FDF8EC">
+      <h2 style="margin-bottom:6px">说明</h2>
+      <div class="ref-note" style="margin:0">
+        火车票数据来自 12306 公开接口，<b>高铁动车与普速绿皮都在同一结果里</b>，可用上方"车次类型"筛选；余票与票价以 12306 官方为准。<br />
+        只能查 15 天预售期内的日期；出行日期若超出预售期，可先用近期日期查车次规律，车次编号一般不变。<br />
+        机票为参考信息，点"查实时机票"会用浏览器/去哪儿打开实时价格，App 内不直接抓取航班数据。<br />
+        浏览器里打开此页会提示无法联网，打包成 App 后即可正常查火车票。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 费用 ============ -->
+  <section class="page" id="page-cost">
+    <div class="card">
+      <h2>住宿与餐饮假设</h2>
+      <div class="grid2">
+        <div>
+          <label style="font-size:12px;color:var(--ink-2)">房费 / 间 / 晚</label>
+          <input type="number" id="hotelPrice" min="0" step="10" />
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--ink-2)">房间数</label>
+          <input type="number" id="rooms" min="1" step="1" />
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <label style="font-size:12px;color:var(--ink-2)">餐饮 / 人 / 天</label>
+        <input type="number" id="foodPrice" min="0" step="10" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>费用明细</h2>
+      <div id="costRows"></div>
+      <div class="total-box">
+        <div>
+          <div class="t-l">合计（全员）</div>
+          <div class="t-n" id="totalAll">¥0</div>
+        </div>
+        <div class="t-r">
+          <div id="perPerson">人均 ¥0</div>
+          <div id="perNight">每晚 ¥0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>省钱的几种改法</h2>
+      <div class="ref-note" style="margin-top:0">
+        换成普速夜车：大交通约省 ¥200/人，代价是 15—23 小时车程。<br />
+        内乡住县衙附近：省打车、省时间，房费通常更低。<br />
+        宝天曼改西峡恐龙园：不用爬山，老人小孩更轻松。<br />
+        返程错到正月初九：票价与车次都宽松不少。
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 参考 ============ -->
+  <section class="page" id="page-ref">
+    <div class="card">
+      <h2>四地车票对比</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>出发</th><th>方案</th><th>耗时</th><th>换乘</th><th>参考价</th></tr></thead>
+          <tbody>
+            <tr><td>瑞安塘下</td><td>K305 直达内乡</td><td>22h50</td><td>0 次</td><td>¥300 起</td></tr>
+            <tr><td>瑞安塘下</td><td>温州南—郑州东—南阳东</td><td>约 9h30</td><td>1 次</td><td>¥480—520</td></tr>
+            <tr><td>吉安吉州</td><td>吉安西—武汉—汉口—南阳东</td><td>9—10h</td><td>1 次＋跨站</td><td>¥420—530</td></tr>
+            <tr><td>上饶余干</td><td>上饶—郑州东—南阳东</td><td>7h40</td><td>1 次</td><td>¥500—620</td></tr>
+            <tr><td>江西鹰潭</td><td>鹰潭北 G2047—郑州东—南阳东</td><td>约 8h30</td><td>1 次</td><td>¥590 起</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ref-note">数据为 2026-11 查询参考；2027 春运运行图可能调整，购票以 12306 为准。</p>
+    </div>
+
+    <div class="card">
+      <h2>南阳东 → 内乡</h2>
+      <div class="ref-note" style="margin-top:0">
+        城际快线：出站口右侧客运站，约 ¥30/人、1.5 小时，班次较密（6:00—19:00 左右）。<br />
+        定制客运：7—9 座商务车，5:30—21:20，可上门接送。<br />
+        打车：约 60 公里，¥150—200，70—90 分钟。<br />
+        注意：高铁到的是南阳东站；内乡站是普速站，别买错。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>春节关键日期</h2>
+      <div class="ref-note" style="margin-top:0">
+        2027 年春节：2 月 5 日除夕 — 2 月 13 日正月初八，共 9 天；1 月 31 日和 2 月 14 日补班。<br />
+        车票预售期 15 天：买 2/6 的票，<b>1/23 开售</b>；买 2/13 返程，<b>1/30 开售</b>。<br />
+        初一是全年客流低谷之一，比除夕前两三天好买太多。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>容易踩的坑</h2>
+      <div class="ref-note" style="margin-top:0">
+        武汉站 ≠ 汉口站：吉安方向要转地铁，预留 1 小时 40 分以上。<br />
+        温州站 ≠ 温州南：K305 从老站发车。<br />
+        南阳东 ≠ 南阳站：高铁只到东站。<br />
+        少林寺三皇寨爬升大：带老人小孩只走常住院＋塔林。<br />
+        除夕、初一部分餐馆关门：提前问酒店。
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>吃什么</h2>
+      <div class="scroll-x">
+        <table>
+          <thead><tr><th>地方</th><th>必吃</th></tr></thead>
+          <tbody>
+            <tr><td>内乡</td><td>缸炉烧饼、羊肉汤、黄牛肉</td></tr>
+            <tr><td>南阳</td><td>方城烩面、镇平烧鸡</td></tr>
+            <tr><td>洛阳</td><td>水席、牛肉汤</td></tr>
+            <tr><td>郑州</td><td>烩面、胡辣汤</td></tr>
+            <tr><td>开封</td><td>灌汤包、桶子鸡</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>应用更新</h2>
+      <div class="ref-note" style="margin-top:0">
+        当前版本：<b id="curVer">—</b><br />
+        景点、界面、逻辑等小改动可在 App 内直接更新，无需重新安装。
+      </div>
+      <div style="margin-top:10px">
+        <div style="font-size:12px;color:var(--text-3);letter-spacing:.05em">更新源地址</div>
+        <input id="updateUrl" type="text" inputmode="url" placeholder="https://你的用户名.github.io/仓库名"
+          style="width:100%;margin-top:5px;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-size:13px;background:transparent;color:var(--text);outline:none;box-sizing:border-box" />
+      </div>
+      <button class="btn-main" id="btnCheckUpdate" style="width:100%;margin-top:10px;padding:11px;border-radius:10px">检查更新</button>
+      <div id="updateStatus" style="margin-top:8px;font-size:12px;color:var(--text-3);min-height:16px;line-height:1.5"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 弹层：添加活动 -->
+<div class="mask" id="sheetMask">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="sheetTitle">添加活动</h3>
+      <button class="close" id="sheetClose">关闭</button>
+    </div>
+    <div class="sheet-body">
+      <div class="seg" id="seg">
+        <button class="on" data-kind="spot">景点</button>
+        <button data-kind="leg">交通</button>
+        <button data-kind="custom">自定义</button>
+      </div>
+      <div id="sheetContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 弹层：加入某天 -->
+<div class="mask" id="dayMask">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 id="dayMaskTitle">加入哪一天</h3>
+      <button class="close" id="dayMaskClose">关闭</button>
+    </div>
+    <div class="sheet-body">
+      <div class="day-picker" id="dayPicker"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 弹层：导出 -->
+<div class="mask" id="exportMask">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3>行程文本</h3>
+      <button class="close" id="exportClose">关闭</button>
+    </div>
+    <div class="sheet-body">
+      <textarea id="exportText" readonly></textarea>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn-ghost" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--red)" id="btnCopy">全选复制</button>
+        <button class="btn-ghost" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--red)" id="btnExportImg">生成图片</button>
+      </div>
+      <div class="export-img" id="exportImgWrap">
+        <img id="exportImg" alt="行程图片" />
+        <div class="hint">长按图片可保存到相册，或截图分享</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   数据
+   ========================================================= */
+
+var CITIES = ['内乡','南阳','西峡','洛阳','登封','郑州','开封',
+  '焦作','新乡','安阳','鹤壁','濮阳','许昌','漯河',
+  '三门峡','商丘','周口','驻马店','信阳','平顶山','济源'];
+
+var SPOTS = [
+  { id:'xianya', name:'内乡县衙', city:'内乡', price:75, seniorFree:true, childFree:true, dur:120,
+    time:'08:00—17:30', tag:'古建 · 必去', note:'初一至初六有《知县拜年》《知县审案》实景演出' },
+  { id:'baotianman', name:'宝天曼', city:'内乡', price:75, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—18:00', tag:'自然 · 森林', note:'观光车约 ¥25 另计；冬季注意冰雪，出发前电话确认开放' },
+  { id:'yunlushan', name:'云露山', city:'内乡', price:55, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—18:00', tag:'自然', note:'观光车单程约 ¥15' },
+  { id:'shizicun', name:'吴垭石头村', city:'内乡', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'全天', tag:'古村 · 免费', note:'清代石屋村落，车可到村口' },
+
+  { id:'wuhou', name:'卧龙岗武侯祠', city:'南阳', price:50, seniorFree:false, childFree:false, dur:120,
+    time:'08:30—18:00', tag:'历史', note:'背《出师表》有免票活动，优待政策以现场为准' },
+  { id:'hanhua', name:'南阳汉画馆', city:'南阳', price:0, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'博物馆 · 免费', note:'室内，冬天不受冷' },
+  { id:'yisheng', name:'医圣祠', city:'南阳', price:25, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'历史', note:'张仲景祠墓' },
+
+  { id:'konglong', name:'西峡恐龙遗迹园', city:'西峡', price:75, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—18:00', tag:'5A · 亲子', note:'不想爬山时的替代方案' },
+  { id:'laojieling', name:'老界岭', city:'西峡', price:60, seniorFree:false, childFree:false, dur:300,
+    time:'08:00—18:00', tag:'5A · 自然', note:'1 元门票活动至 2026-12-31，春节不适用' },
+
+  { id:'longmen', name:'龙门石窟', city:'洛阳', price:90, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:00（冬季）', tag:'世界遗产 · 5A · 必去', note:'含西山、东山、香山寺、白园；台阶多，慢慢走' },
+  { id:'baima', name:'白马寺', city:'洛阳', price:35, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'古刹', note:'院内平坦，适合老人' },
+  { id:'luoyi', name:'洛邑古城', city:'洛阳', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'全天', tag:'夜游 · 免费', note:'晚上灯景最好看，汉服街拍' },
+  { id:'yingtianmen', name:'应天门 · 隋唐洛阳城', city:'洛阳', price:30, seniorFree:false, childFree:true, dur:90,
+    time:'09:00—21:00', tag:'夜景', note:'票价以现场公告为准' },
+  { id:'luoyangbwg', name:'洛阳博物馆', city:'洛阳', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费', note:'需预约' },
+
+  { id:'shaolin', name:'少林寺', city:'登封', price:90, seniorFree:true, childFree:true, dur:210,
+    time:'08:00—17:00', tag:'5A · 必去', note:'三皇寨爬升大，带老人小孩只走常住院＋塔林；索道单程约 ¥70' },
+
+  { id:'henanbwy', name:'河南博物院', city:'郑州', price:0, seniorFree:true, childFree:true, dur:150,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费', note:'需提前预约' },
+  { id:'erqi', name:'二七广场 · 德化街', city:'郑州', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'全天', tag:'商圈', note:'逛街吃饭' },
+
+  { id:'qingming', name:'清明上河园', city:'开封', price:120, seniorFree:true, childFree:true, dur:240,
+    time:'09:00—22:00', tag:'5A · 必去', note:'春节上元灯会、民俗巡游，天黑后灯景最好' },
+  { id:'kaifengfu', name:'开封府', city:'开封', price:65, seniorFree:true, childFree:true, dur:120,
+    time:'07:30—18:30', tag:'历史', note:'有包公迎宾表演' },
+  { id:'longting', name:'龙亭', city:'开封', price:45, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—18:00', tag:'古建', note:'潘杨二湖之间' },
+  { id:'xiangguo', name:'大相国寺', city:'开封', price:45, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—18:00', tag:'古刹', note:'市中心，顺路' },
+
+  /* ---- 新增城市 ---- */
+
+  { id:'songyang', name:'嵩阳书院', city:'登封', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:00', tag:'四大书院', note:'与少林寺顺路，将军柏很壮观' },
+  { id:'zhongyuemiao', name:'中岳庙', city:'登封', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—17:00', tag:'古建 · 道教', note:'嵩山太室山脚下，道教圣地；与嵩阳书院、少林寺顺路' },
+
+  { id:'kangbaiwan', name:'康百万庄园', city:'郑州', price:60, seniorFree:true, childFree:true, dur:120,
+    time:'08:30—17:30', tag:'豫商庄园', note:'巩义，距郑州市区约 1 小时' },
+
+  { id:'laojunshan', name:'老君山', city:'洛阳', price:100, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:00', tag:'5A · 网红', note:'栾川，金顶雪景出片；春节人多要早进，索道另计约 ¥130' },
+
+  { id:'yuntaishan', name:'云台山', city:'焦作', price:180, seniorFree:true, childFree:true, dur:480,
+    time:'07:00—17:30', tag:'5A · 山水', note:'门票两日有效（含景交）；带老人走潭瀑峡、猕猴谷，红石峡台阶多' },
+  { id:'chenjiagou', name:'陈家沟', city:'焦作', price:40, seniorFree:true, childFree:true, dur:120,
+    time:'08:30—17:30', tag:'太极故里', note:'温县，太极拳发源地，可看拳师表演' },
+
+  { id:'baligou', name:'八里沟', city:'新乡', price:110, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:00', tag:'5A · 山水', note:'含景交；天河瀑布，峡谷步道平缓' },
+  { id:'wanxianshan', name:'万仙山 · 郭亮村', city:'新乡', price:107, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:00', tag:'挂壁公路', note:'含景交；绝壁长廊，山路弯多，晕车备药' },
+
+  { id:'yinxu', name:'殷墟', city:'安阳', price:70, seniorFree:true, childFree:true, dur:150,
+    time:'08:00—17:30', tag:'世界遗产 · 5A · 必去', note:'甲骨文出土地；王陵遗址联票约 ¥90' },
+  { id:'wenzi', name:'中国文字博物馆', city:'安阳', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费', note:'需预约，室内暖和' },
+  { id:'hongqiqu', name:'红旗渠', city:'安阳', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:30', tag:'5A · 红色', note:'林州，含青年洞；距安阳市区约 1 小时' },
+
+  { id:'yunmengshan', name:'云梦山', city:'鹤壁', price:60, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:00', tag:'鬼谷子', note:'战国"军庠"，山不高' },
+  { id:'dapishan', name:'大伾山', city:'鹤壁', price:60, seniorFree:true, childFree:true, dur:150,
+    time:'08:00—17:30', tag:'正月庙会', note:'浚县，正月古庙会是华北三大庙会之一' },
+  { id:'xunxian', name:'浚县古城', city:'鹤壁', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'全天', tag:'古城 · 免费', note:'国家历史文化名城；县衙等小景点另收费，正月古庙会与大伾山联办' },
+
+  { id:'qicheng', name:'戚城文物景区', city:'濮阳', price:30, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'历史', note:'春秋卫国城址' },
+  { id:'dongbeizhuang', name:'东北庄杂技文化园', city:'濮阳', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'09:00—17:00', tag:'杂技之乡', note:'春节常有杂技演出，以现场公告为准' },
+
+  { id:'caowei', name:'曹魏古城', city:'许昌', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'全天', tag:'夜游 · 免费', note:'晚上灯景好；春秋楼、灞陵桥在附近' },
+  { id:'shenhou', name:'神垕古镇', city:'许昌', price:0, seniorFree:true, childFree:true, dur:150,
+    time:'全天', tag:'钧瓷古镇', note:'禹州，钧瓷发源地，老街免费' },
+
+  { id:'nanjiecun', name:'南街村', city:'漯河', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'08:00—17:30', tag:'红色乡村', note:'村内观光车约 ¥10，东方红广场' },
+  { id:'xushen', name:'许慎文化园', city:'漯河', price:30, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'文化 · 4A', note:'召陵，《说文解字》作者许慎故里，字圣文化' },
+
+  { id:'hanguguan', name:'函谷关', city:'三门峡', price:75, seniorFree:true, childFree:true, dur:150,
+    time:'08:00—17:30', tag:'历史 · 必去', note:'老子写《道德经》处，有《玄宗祭祖》演出' },
+  { id:'dikengyuan', name:'陕州地坑院', city:'三门峡', price:60, seniorFree:true, childFree:true, dur:120,
+    time:'08:30—17:30', tag:'民俗', note:'地下四合院，春节有灯会，平地不爬山' },
+  { id:'tianehu', name:'天鹅湖湿地公园', city:'三门峡', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'全天', tag:'冬季限定 · 免费', note:'11 月至次年 3 月白天鹅越冬，春节正好看' },
+  { id:'guoguo', name:'虢国博物馆', city:'三门峡', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'09:00—17:00', tag:'博物馆 · 考古', note:'三门峡市区，西周虢国墓地，出土玉柄铁剑等国宝' },
+
+  { id:'shangqiu', name:'商丘古城 · 应天书院', city:'商丘', price:60, seniorFree:true, childFree:true, dur:180,
+    time:'08:30—17:30', tag:'古城', note:'明代归德府城，四大书院之一' },
+  { id:'mangdangshan', name:'芒砀山', city:'商丘', price:90, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:30', tag:'5A · 汉墓', note:'永城，汉梁王墓群；春节有汉风庙会' },
+
+  { id:'taihaoling', name:'太昊陵', city:'周口', price:60, seniorFree:true, childFree:true, dur:150,
+    time:'08:00—17:30', tag:'5A · 伏羲陵', note:'淮阳，农历二月庙会人最多；春节香火很旺' },
+  { id:'laoziguli', name:'老子故里 · 太清宫', city:'周口', price:60, seniorFree:true, childFree:true, dur:120,
+    time:'08:00—17:30', tag:'道家', note:'鹿邑' },
+
+  { id:'chayashan', name:'嵖岈山', city:'驻马店', price:70, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'5A · 石林', note:'《西游记》取景地，奇石多，有索道' },
+  { id:'nanhaichansi', name:'南海禅寺', city:'驻马店', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'古刹', note:'汝南，规模很大，平地' },
+
+  { id:'jigongshan', name:'鸡公山', city:'信阳', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'5A · 万国建筑', note:'冬季可能部分封闭/半价，出发前确认' },
+  { id:'nanwanhu', name:'南湾湖', city:'信阳', price:60, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:30', tag:'湖岛', note:'船票另计约 ¥40，茶岛品毛尖' },
+
+  { id:'yaoshan', name:'尧山', city:'平顶山', price:80, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:00', tag:'5A · 山水', note:'鲁山，索道另计；冬季注意冰雪' },
+  { id:'zhongyuandafo', name:'中原大佛', city:'平顶山', price:120, seniorFree:true, childFree:true, dur:150,
+    time:'08:00—17:30', tag:'5A · 大佛', note:'208 米，与尧山顺路' },
+
+  { id:'wangwushan', name:'王屋山', city:'济源', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'愚公移山', note:'阳台宫、天坛顶；索道另计' },
+  { id:'huanghesanxia', name:'黄河三峡', city:'济源', price:60, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:00', tag:'峡谷', note:'游船另计约 ¥50' },
+
+  /* ---- 官网（hnta.cn）补充 ---- */
+
+  { id:'zhiyouhenan', name:'只有河南·戏剧幻城', city:'郑州', price:200, seniorFree:false, childFree:false, dur:300,
+    time:'11:00—20:00（周末 10:00 起）', tag:'4A · 戏剧', note:'中牟，21 个剧场沉浸式演出；建议留一整天，提前选场次' },
+  { id:'dianying', name:'建业电影小镇', city:'郑州', price:100, seniorFree:false, childFree:false, dur:180,
+    time:'09:00—22:00', tag:'影视小镇', note:'中牟，民国街拍、夜游演出；与只有河南顺路' },
+  { id:'huangdi', name:'新郑黄帝故里', city:'郑州', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'文化 · 免费', note:'拜祖大典举办地，免费不免票' },
+  { id:'huanghefengjing', name:'郑州黄河风景名胜区', city:'郑州', price:60, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:30', tag:'4A · 黄河', note:'炎黄二帝巨像、黄河地质博物馆' },
+  { id:'yinji', name:'银基动物王国', city:'郑州', price:280, seniorFree:false, childFree:false, dur:300,
+    time:'10:00—17:30', tag:'主题乐园 · 亲子', note:'新密，亲子顶流；儿童/长者票约 ¥198，需提前线上购票，入口不售票' },
+
+  { id:'wansui', name:'万岁山武侠城', city:'开封', price:60, seniorFree:false, childFree:false, dur:180,
+    time:'08:00—22:00', tag:'武侠 · 夜游', note:'《大宋·东京梦华》在清明上河园，这里是武侠实景演出' },
+  { id:'tieta', name:'铁塔公园', city:'开封', price:40, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—18:00', tag:'古建', note:'宋代琉璃塔，"天下第一塔"' },
+  { id:'baogong', name:'包公祠', city:'开封', price:35, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—18:00', tag:'历史', note:'包公湖旁，与开封府隔水相望' },
+  { id:'zhuxian', name:'朱仙镇启封故园', city:'开封', price:60, seniorFree:true, childFree:true, dur:120,
+    time:'08:30—18:00', tag:'古镇', note:'祥符区，中国四大名镇之一；距开封市区约 40 分钟车程' },
+
+  { id:'baiyunshan', name:'白云山', city:'洛阳', price:75, seniorFree:true, childFree:true, dur:360,
+    time:'08:00—18:00', tag:'5A · 山水', note:'嵩县，玉皇顶看日出；景区大，建议住一晚' },
+  { id:'longtan', name:'龙潭大峡谷', city:'洛阳', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'5A · 峡谷', note:'新安，红岩嶂谷，步道平缓；冬季可能闭园' },
+  { id:'jiguandong', name:'鸡冠洞', city:'洛阳', price:80, seniorFree:true, childFree:true, dur:120,
+    time:'08:00—17:30', tag:'5A · 溶洞', note:'栾川，与老君山、重渡沟顺路' },
+  { id:'guanlin', name:'关林', city:'洛阳', price:40, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'三国', note:'关羽首级葬地，关公文化' },
+  { id:'mingtang', name:'明堂天堂 · 隋唐洛阳城', city:'洛阳', price:120, seniorFree:false, childFree:false, dur:120,
+    time:'09:00—21:30', tag:'夜景', note:'武则天明堂遗址复原，与应天门联票' },
+  { id:'tianzijia', name:'天子驾六博物馆', city:'洛阳', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'09:00—17:00', tag:'博物馆', note:'周王城广场，六马驾一车真迹' },
+  { id:'erlitou', name:'二里头夏都遗址博物馆', city:'洛阳', price:0, seniorFree:true, childFree:true, dur:150,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费 · 考古', note:'偃师，夏代都城遗址，"最早的中国"；需预约，与龙门不同方向' },
+  { id:'dayunhe', name:'隋唐大运河文化博物馆', city:'洛阳', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费', note:'洛邑古城旁新地标，唐三彩等展品；需预约，室内暖和' },
+
+  { id:'taihang', name:'太行大峡谷', city:'安阳', price:100, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:30', tag:'5A · 山水', note:'林州，含桃花谷、王相岩；景交另计约 ¥60' },
+  { id:'yuefei', name:'岳飞庙', city:'安阳', price:50, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'历史', note:'汤阴，岳飞故里' },
+  { id:'youlicheng', name:'羑里城', city:'安阳', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'周易', note:'文王演周易处，中国最早的国家监狱' },
+  { id:'caocaoling', name:'曹操高陵遗址博物馆', city:'安阳', price:50, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'博物馆 · 考古', note:'安丰乡，曹操墓本体遗迹；背曹操诗词可免票，与殷墟不同方向' },
+
+  { id:'baoquan', name:'宝泉旅游度假区', city:'新乡', price:110, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:30', tag:'5A · 山水', note:'辉县，潭瀑成群，玻璃观景台；景交另计' },
+  { id:'jiulianshan', name:'九莲山', city:'新乡', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'4A · 山水', note:'辉县，与八里沟同属南太行，西莲寺香火旺' },
+  { id:'luwangling', name:'潞王陵', city:'新乡', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'古建', note:'凤泉区，明代潞简王陵，石刻精美' },
+
+  { id:'qingtianhe', name:'青天河', city:'焦作', price:60, seniorFree:true, childFree:true, dur:300,
+    time:'08:00—17:30', tag:'5A · 山水', note:'博爱，北方三峡，船游另计约 ¥90' },
+  { id:'shennongshan', name:'神农山', city:'焦作', price:80, seniorFree:true, childFree:true, dur:240,
+    time:'08:00—17:00', tag:'5A · 山水', note:'沁阳，龙脊长城、白皮松；索道另计' },
+
+  { id:'caocheng', name:'曹丞相府', city:'许昌', price:60, seniorFree:false, childFree:false, dur:90,
+    time:'08:30—18:00', tag:'三国', note:'曹魏古城内，沉浸式三国展陈' },
+  { id:'chunqiu', name:'春秋楼', city:'许昌', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—17:30', tag:'三国', note:'关羽"秉烛达旦"处，与灞陵桥顺路' },
+
+  { id:'danjiang', name:'丹江大观苑', city:'南阳', price:128, seniorFree:false, childFree:false, dur:300,
+    time:'08:00—18:00', tag:'4A · 南水北调', note:'淅川，丹江口水库，乘船另计；中线渠首' },
+  { id:'shanshan', name:'社旗山陕会馆', city:'南阳', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'古建', note:'社旗，"天下第一会馆"，木雕砖雕极精' },
+  { id:'xiangyan', name:'淅川香严寺', city:'南阳', price:60, seniorFree:true, childFree:true, dur:120,
+    time:'08:00—17:30', tag:'古刹', note:'仓房镇，唐代皇家寺院，与坐禅谷顺路' },
+
+  { id:'lingshan', name:'灵山', city:'信阳', price:65, seniorFree:false, childFree:false, dur:180,
+    time:'08:00—17:30', tag:'古刹', note:'罗山，千年古寺，香火很旺；与鸡公山不同方向' },
+  { id:'xijiuhua', name:'西九华山', city:'信阳', price:100, seniorFree:false, childFree:false, dur:300,
+    time:'08:00—17:30', tag:'4A · 茶山', note:'固始，茶园竹海，漂流另计；距信阳市区较远' },
+
+  { id:'wulongkou', name:'五龙口', city:'济源', price:50, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:00', tag:'4A · 猕猴', note:'太行猕猴群，可近距离投喂；与王屋山顺路' },
+
+  { id:'boshanhu', name:'薄山湖', city:'驻马店', price:40, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—17:30', tag:'湖岛', note:'确山，"中原漓江"，船游另计' },
+
+  { id:'guandimiao', name:'周口关帝庙', city:'周口', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'古建', note:'周口市中心，清代山陕会馆，彩塑木雕精美' },
+
+  { id:'suihuang', name:'燧皇陵', city:'商丘', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—17:30', tag:'文化', note:'燧人氏陵，"火文化"发源地；商丘古城旁' },
+
+  { id:'sanyuan', name:'三苏园', city:'平顶山', price:45, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'历史', note:'郏县，苏洵苏轼苏辙葬地，与中原大佛顺路' },
+  { id:'yexian', name:'叶县县衙', city:'平顶山', price:50, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'古建', note:'叶县，明代县衙，中国现存唯一明代县衙' }
+];
+
+var LEGS = [
+  { id:'ny-neixiang', name:'南阳东 → 内乡（城际快线）', cost:30, dur:'1.5h', note:'出站口右侧客运站，6:00—19:00 左右' },
+  { id:'neixiang-ny', name:'内乡 → 南阳东（城际快线）', cost:30, dur:'1.5h', note:'预留 2 小时以上赶高铁' },
+  { id:'neixiang-btm', name:'内乡县城 → 宝天曼（包车）', cost:80, dur:'1.5h', note:'整车约 ¥300—400，4 人分摊' },
+  { id:'ny-luoyang', name:'南阳东 → 洛阳龙门（高铁）', cost:190, dur:'2h33', note:'G7922 16:50—19:23' },
+  { id:'luoyang-longmen', name:'洛阳市区 → 龙门石窟（打车）', cost:40, dur:'0.5h', note:'也可坐公交' },
+  { id:'luoyang-dengfeng', name:'洛阳 → 少林寺（包车）', cost:80, dur:'1.5h', note:'整车约 ¥300' },
+  { id:'dengfeng-zz', name:'登封 → 郑州', cost:60, dur:'1.5h', note:'大巴或包车' },
+  { id:'zz-kaifeng', name:'郑州东 → 开封北（高铁）', cost:25, dur:'25min', note:'班次很密' },
+  { id:'kaifeng-zz', name:'开封北 → 郑州东（高铁）', cost:25, dur:'25min', note:'返程赶车留 1 小时' },
+  { id:'neixiang-town', name:'内乡县城内步行 / 打车', cost:0, dur:'15min', note:'县衙就在县城里' }
+];
+
+var ORIGINS = {
+  ruian: {
+    name:'瑞安塘下',
+    plans:[
+      { id:'ruian-k305', label:'K305 直达内乡', best:'带老人小孩', price:300, dur:'22h50', transfers:'0 次',
+        arrive:'次日 17:36 内乡站',
+        steps:['塘下镇 → 温州站（网约车约 40—50 分钟）','温州站 18:46 K305 发车','次日 16:15 过南阳，17:36 到内乡站'] },
+      { id:'ruian-g', label:'全高铁，当天到南阳东', best:'不想坐夜车', price:500, dur:'约 9h30', transfers:'1 次（郑州东）',
+        arrive:'20:51 南阳东',
+        steps:['塘下镇 → S1 线塘下站 → 温州南（约 40 分钟）','温州南 11:26 G3206 出发','郑州东同站换乘约 1 小时','20:51 到南阳东'] }
+    ]
+  },
+  jian: {
+    name:'吉安吉州',
+    plans:[
+      { id:'jian-hs', label:'吉安西—武汉—汉口—南阳东', best:'时间价格平衡', price:480, dur:'9—10h', transfers:'1 次＋跨站',
+        arrive:'约 19:26 南阳东',
+        steps:['吉州区 → 吉安西站（打车约 25 分钟）','吉安西 09:31 G2286','13:37 到武汉站','地铁 4 号线转 2 号线到汉口，约 50 分钟','汉口 → 南阳东，约 19:26 到'] },
+      { id:'jian-k', label:'南昌夜车（省钱）', best:'预算优先', price:200, dur:'约 20h', transfers:'1 次',
+        arrive:'次日 内乡站',
+        steps:['吉州区 → 吉安西站（约 25 分钟）','吉安西 → 南昌（高铁约 1 小时）','南昌站 21:29 K790 北上','次日经内乡站，硬卧约 ¥200'] }
+    ]
+  },
+  shangrao: {
+    name:'上饶余干',
+    plans:[
+      { id:'sr-g', label:'上饶—郑州东—南阳东（最快）', best:'当天到达', price:560, dur:'7h40', transfers:'1 次',
+        arrive:'20:51 南阳东',
+        steps:['余干县 → 上饶站（高铁约 30—40 分钟，或大巴约 1.5 小时）','上饶 13:00 G860 出发','18:57 到郑州东','同站换乘约 1 小时 50 分','20:51 到南阳东'] },
+      { id:'sr-w', label:'上饶—武汉—汉口（更便宜）', best:'要多住一晚', price:446, dur:'跨天', transfers:'1 次＋跨站',
+        arrive:'次日到南阳东',
+        steps:['余干县 → 上饶站（高铁约 30—40 分钟）','上饶 16:39 G2037','20:14 到武汉站，¥233','武汉住一晚','次日汉口 → 南阳东，¥213'] }
+    ]
+  },
+  yingtan: {
+    name:'江西鹰潭',
+    plans:[
+      { id:'yt-g2047', label:'G2047 鹰潭北—郑州东—南阳东', best:'最快最省事', price:590, dur:'约 8h30', transfers:'1 次',
+        arrive:'约 20:00 南阳东',
+        steps:['鹰潭市区 → 鹰潭北站（约 20 分钟车程）','鹰潭北 11:06 G2047 出发','16:26 到郑州东（二等 ¥442，实测）','同站换乘约 1 小时','约 20:00 到南阳东'] },
+      { id:'yt-k', label:'南昌夜车（省钱）', best:'预算优先', price:230, dur:'约 20h', transfers:'1 次',
+        arrive:'次日 内乡站',
+        steps:['鹰潭站 → 南昌站（K 车约 2 小时，¥28.5）','南昌站 21:29 K790 北上','次日经内乡站，硬卧约 ¥200'] }
+    ]
+  }
+};
+
+var LUNAR = {
+  '2027-02-05':'除夕','2027-02-06':'初一','2027-02-07':'初二','2027-02-08':'初三',
+  '2027-02-09':'初四','2027-02-10':'初五','2027-02-11':'初六','2027-02-12':'初七',
+  '2027-02-13':'初八','2027-02-14':'初九','2027-02-15':'初十','2027-02-16':'十一',
+  '2027-02-17':'十二','2027-02-18':'十三','2027-02-19':'十四','2027-02-20':'元宵'
+};
+
+var STORE_KEY = 'hn_planner_v1';
+
+/* =========================================================
+   状态
+   ========================================================= */
+
+function defaultState(){
+  return {
+    origin:'ruian',
+    startDate:'2027-02-06',
+    nights:7,
+    travelers:{ adult:2, child:1, senior:2 },
+    rooms:2,
+    hotelPrice:220,
+    foodPrice:90,
+    planId:'ruian-k305',
+    roundTrip:true,
+    days:[]
+  };
+}
+
+var state = loadState() || defaultState();
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return null;
+    var s = JSON.parse(raw);
+    if(!s || !s.days) return null;
+    return s;
+  }catch(e){ return null; }
+}
+
+var saveTimer = null;
+function save(){
+  document.getElementById('autoState').textContent = '保存中';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    try{
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      document.getElementById('autoState').textContent = '已保存';
+    }catch(e){
+      document.getElementById('autoState').textContent = '仅本次有效';
+    }
+  }, 260);
+}
+
+/* =========================================================
+   工具
+   ========================================================= */
+
+function money(n){
+  n = Math.round(n);
+  return '¥' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function parseDate(str){
+  var p = str.split('-');
+  return new Date(+p[0], +p[1]-1, +p[2]);
+}
+function dateStr(d){
+  var m = d.getMonth()+1, day = d.getDate();
+  return d.getFullYear() + '-' + (m<10?'0':'') + m + '-' + (day<10?'0':'') + day;
+}
+function addDays(d, n){
+  var x = new Date(d.getTime());
+  x.setDate(x.getDate()+n);
+  return x;
+}
+var WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
+function dayLabel(i){
+  var d = addDays(parseDate(state.startDate), i);
+  var s = dateStr(d);
+  var txt = (d.getMonth()+1) + '/' + d.getDate() + ' ' + WEEK[d.getDay()];
+  if(LUNAR[s]) txt += ' · ' + LUNAR[s];
+  return txt;
+}
+function persons(){ return state.travelers.adult + state.travelers.child + state.travelers.senior; }
+function adultsLike(){ return state.travelers.adult + state.travelers.senior; }
+
+function spotPrice(spot){
+  if(!spot) return 0;
+  var t = state.travelers;
+  return t.adult * spot.price
+       + t.senior * (spot.seniorFree ? 0 : spot.price)
+       + t.child * (spot.childFree ? 0 : spot.price * 0.5);
+}
+function legPrice(leg){
+  if(!leg) return 0;
+  var t = state.travelers;
+  return leg.cost * (t.adult + t.senior + t.child * 0.5);
+}
+function currentPlan(){
+  var plans = ORIGINS[state.origin].plans;
+  for(var i=0;i<plans.length;i++) if(plans[i].id === state.planId) return plans[i];
+  return plans[0];
+}
+
+/* =========================================================
+   渲染：设置区
+   ========================================================= */
+
+function renderSetup(){
+  var box = document.getElementById('originChips');
+  box.innerHTML = '';
+  Object.keys(ORIGINS).forEach(function(k){
+    var b = document.createElement('button');
+    b.className = 'chip' + (state.origin === k ? ' on' : '');
+    b.textContent = ORIGINS[k].name;
+    b.onclick = function(){
+      state.origin = k;
+      state.planId = ORIGINS[k].plans[0].id;
+      renderAll();
+    };
+    box.appendChild(b);
+  });
+
+  document.getElementById('startDate').value = state.startDate;
+  document.getElementById('nightsVal').textContent = state.nights;
+  document.getElementById('tAdult').textContent = state.travelers.adult;
+  document.getElementById('tChild').textContent = state.travelers.child;
+  document.getElementById('tSenior').textContent = state.travelers.senior;
+  document.getElementById('roundTrip').checked = state.roundTrip;
+
+  document.getElementById('hotelPrice').value = state.hotelPrice;
+  document.getElementById('rooms').value = state.rooms;
+  document.getElementById('foodPrice').value = state.foodPrice;
+}
+
+/* =========================================================
+   渲染：车票方案
+   ========================================================= */
+
+function renderPlans(){
+  var plans = ORIGINS[state.origin].plans;
+  var box = document.getElementById('planOpts');
+  box.innerHTML = '';
+  plans.forEach(function(p){
+    var div = document.createElement('div');
+    div.className = 'plan-opt' + (state.planId === p.id ? ' on' : '');
+    var pills = '<span class="pill red">' + p.best + '</span>'
+      + '<span class="pill">' + p.dur + '</span>'
+      + '<span class="pill">换乘 ' + p.transfers + '</span>';
+    var steps = p.steps.map(function(s){ return '<div>' + s + '</div>'; }).join('');
+    div.innerHTML =
+      '<div class="top"><b>' + p.label + '</b>' + pills + '</div>'
+      + '<div class="meta">到达：' + p.arrive + ' · 参考 ' + money(p.price) + '/人</div>'
+      + '<div class="steps">' + steps + '</div>';
+    div.onclick = function(){
+      state.planId = p.id;
+      renderAll();
+    };
+    box.appendChild(div);
+  });
+  document.getElementById('planHint').textContent = ORIGINS[state.origin].name + '出发';
+}
+
+/* =========================================================
+   渲染：日程
+   ========================================================= */
+
+function renderDays(){
+  var wrap = document.getElementById('daysWrap');
+  wrap.innerHTML = '';
+
+  for(var i=0;i<state.days.length;i++){
+    var day = state.days[i];
+    var card = document.createElement('div');
+    card.className = 'day';
+
+    var head = document.createElement('div');
+    head.className = 'day-head';
+    head.innerHTML =
+      '<span class="day-no">D' + (i+1) + '</span>'
+      + '<span class="day-date">' + dayLabel(i) + '</span>';
+    var sel = document.createElement('select');
+    CITIES.forEach(function(c){
+      var o = document.createElement('option');
+      o.value = c; o.textContent = c;
+      if(c === day.city) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.value = day.city;
+    /* 用 IIFE 固定当次循环的 day / sel，否则闭包会共享最后一次循环的变量，
+       改任意一天的城市都会写到"最后一天"上（原 bug） */
+    sel.onchange = (function(el, d){
+      return function(){
+        d.city = el.value;
+        save();
+      };
+    })(sel, day);
+    head.appendChild(sel);
+
+    if(day.items.length){
+      var clearDay = document.createElement('button');
+      clearDay.className = 'day-x';
+      clearDay.type = 'button';
+      clearDay.textContent = '清空';
+      /* IIFE 固定 day 与天数，避免闭包共享 var i */
+      clearDay.onclick = (function(d, dayNo){
+        return function(){
+          var backup = d.items.slice();
+          d.items = [];
+          renderAll();
+          toast('已清空 D' + dayNo, '撤销', function(){
+            if(state.days.indexOf(d) < 0) return;
+            d.items = backup;
+            renderAll();
+          });
+        };
+      })(day, i + 1);
+      head.appendChild(clearDay);
+    }
+    card.appendChild(head);
+
+    var body = document.createElement('div');
+    body.className = 'day-body';
+    if(day.items.length === 0){
+      body.innerHTML = '<div class="empty">还没有安排，点下面按钮加景点或交通</div>';
+    }else{
+      day.items.forEach(function(it, idx){
+        body.appendChild(itemRow(it, i, idx));
+      });
+    }
+    card.appendChild(body);
+
+    var noteWrap = document.createElement('div');
+    noteWrap.className = 'day-note';
+    var ni = document.createElement('input');
+    ni.type = 'text';
+    ni.placeholder = '这天的备注：住哪 / 提醒…';
+    ni.value = day.note || '';
+    ni.oninput = (function(d){
+      return function(e){ d.note = e.target.value; save(); };
+    })(day);
+    noteWrap.appendChild(ni);
+    card.appendChild(noteWrap);
+
+    var foot = document.createElement('div');
+    foot.className = 'day-foot';
+    var addBtn = document.createElement('button');
+    addBtn.className = 'btn-add';
+    addBtn.textContent = '+ 添加景点 / 交通';
+    /* 同样用 IIFE 固定循环下标，否则 var i 共享，点击时 i 已是数组长度 → 越界 */
+    addBtn.onclick = (function(idx){ return function(){ openAddSheet(idx); }; })(i);
+    foot.appendChild(addBtn);
+
+    var sum = document.createElement('div');
+    sum.className = 'day-sum';
+    sum.textContent = '门票 ' + money(daySpotCost(i));
+    foot.appendChild(sum);
+
+    var load = dayLoadInfo(i);
+    if(load){
+      var ld = document.createElement('div');
+      ld.className = 'day-load' + (load.cls ? ' ' + load.cls : '');
+      ld.textContent = load.text;
+      foot.appendChild(ld);
+    }
+    card.appendChild(foot);
+
+    wrap.appendChild(card);
+  }
+
+  var addDayCard = document.createElement('div');
+  addDayCard.style.cssText = 'text-align:center;color:var(--ink-3);font-size:11.5px;padding:2px 0 6px';
+  addDayCard.textContent = '共 ' + state.days.length + ' 天 · 每晚 ' + money(state.hotelPrice) + ' 起';
+  wrap.appendChild(addDayCard);
+}
+
+function itemRow(it, dayIndex, itemIndex){
+  var row = document.createElement('div');
+  row.className = 'item';
+
+  var kind = it.kind;
+  var icon = kind === 'spot' ? '景' : (kind === 'leg' ? '行' : '自');
+  var icClass = kind === 'spot' ? '' : kind;
+
+  var name = '', sub = '', price = 0, note = '';
+  if(kind === 'spot'){
+    var s = findSpot(it.spotId);
+    if(!s){ return row; }
+    name = s.name;
+    sub = s.time + ' · 约 ' + Math.round(s.dur/60) + ' 小时' + (s.tag ? ' · ' + s.tag : '');
+    note = s.note;
+    price = spotPrice(s);
+  }else if(kind === 'leg'){
+    var l = findLeg(it.legId);
+    if(!l){ return row; }
+    name = l.name;
+    sub = l.dur;
+    note = l.note;
+    price = legPrice(l);
+  }else{
+    name = it.name || '自定义';
+    sub = it.note || '';
+    price = (it.cost || 0) * persons();
+  }
+
+  row.innerHTML =
+    '<div class="ic ' + icClass + '">' + icon + '</div>'
+    + '<div class="body">'
+    +   '<div class="nm">' + name + (price > 0 ? '<span class="price">' + money(price) + '</span>' : '') + '</div>'
+    +   (sub ? '<div class="sub">' + sub + '</div>' : '')
+    +   (note ? '<div class="sub note">' + note + '</div>' : '')
+    + '</div>';
+
+  var ops = document.createElement('div');
+  ops.className = 'ops';
+  var up = document.createElement('button');
+  up.textContent = '↑'; up.title = '上移';
+  up.onclick = function(){ moveItem(dayIndex, itemIndex, -1); };
+  var down = document.createElement('button');
+  down.textContent = '↓'; down.title = '下移';
+  down.onclick = function(){ moveItem(dayIndex, itemIndex, 1); };
+  var del = document.createElement('button');
+  del.textContent = '×'; del.title = '删除';
+  del.onclick = function(){ removeItem(dayIndex, itemIndex); };
+  ops.appendChild(up); ops.appendChild(down); ops.appendChild(del);
+  row.appendChild(ops);
+
+  return row;
+}
+
+function moveItem(di, ii, dir){
+  var items = state.days[di].items;
+  var j = ii + dir;
+  if(j < 0 || j >= items.length) return;
+  var tmp = items[ii];
+  items[ii] = items[j];
+  items[j] = tmp;
+  renderAll();
+}
+function removeItem(di, ii){
+  var day = state.days[di];
+  if(!day) return;
+  var removed = day.items.splice(ii, 1)[0];
+  if(!removed) return;
+
+  var label = '项目';
+  if(removed.kind === 'spot'){ var s = findSpot(removed.spotId); if(s) label = s.name; }
+  else if(removed.kind === 'leg'){ var l = findLeg(removed.legId); if(l) label = l.name; }
+  else if(removed.name) label = removed.name;
+
+  renderAll();
+  toast('已删除「' + label + '」', '撤销', function(){
+    /* 期间可能已删掉这一天，避免写回一个不属于 state 的对象 */
+    if(state.days.indexOf(day) < 0) return;
+    day.items.splice(ii, 0, removed);
+    renderAll();
+  });
+}
+function daySpotCost(di){
+  var total = 0;
+  state.days[di].items.forEach(function(it){
+    if(it.kind === 'spot') total += spotPrice(findSpot(it.spotId));
+  });
+  return total;
+}
+
+/* 当日强度：景点游览时长 + 景点间往返/排队估算（每段 30 分钟）。
+   带老人或小孩时阈值收紧到 8 小时，否则 10 小时。 */
+function dayDuration(di){
+  var mins = 0, n = 0;
+  state.days[di].items.forEach(function(it){
+    if(it.kind === 'spot'){
+      var s = findSpot(it.spotId);
+      if(s){ mins += s.dur; n++; }
+    }
+  });
+  if(n > 1) mins += (n - 1) * 30;
+  return mins;
+}
+
+function dayLoadInfo(di){
+  var mins = dayDuration(di);
+  if(mins <= 0) return null;
+  var hrs = mins / 60;
+  var limit = (state.travelers.senior > 0 || state.travelers.child > 0) ? 8 : 10;
+  var num = (hrs % 1 === 0) ? String(hrs) : hrs.toFixed(1);
+  var text = '今日约 ' + num + ' 小时';
+  var cls = '';
+  if(hrs > limit){
+    cls = 'over';
+    text += '，偏紧，建议减 1 处';
+  }else if(hrs > limit - 1.5){
+    cls = 'warn';
+    text += '，安排较满';
+  }
+  return { text: text, cls: cls };
+}
+
+/* 一键导航：优先唤起高德 App，未安装则落到高德网页版 */
+function navToSpot(s){
+  var url = 'https://uri.amap.com/search?keyword=' + encodeURIComponent(s.name)
+    + '&city=' + encodeURIComponent(s.city)
+    + '&callnative=1';
+  openExt(url);
+}
+
+/* =========================================================
+   景点库
+   ========================================================= */
+
+var spotFilter = '全部';
+var spotQuery = '';
+
+function renderSpotFilter(){
+  var box = document.getElementById('spotFilter');
+  var all = ['全部'].concat(CITIES);
+  /* 只在首次或城市数量变化时重建，之后仅切换高亮，
+     避免搜索框输入时反复重建 22 个 chip */
+  if(box.children.length !== all.length){
+    box.innerHTML = '';
+    all.forEach(function(c){
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = c;
+      b.setAttribute('data-city', c);
+      b.onclick = function(){ spotFilter = c; renderSpots(); };
+      box.appendChild(b);
+    });
+  }
+  for(var i=0;i<box.children.length;i++){
+    var el = box.children[i];
+    el.classList.toggle('on', el.getAttribute('data-city') === spotFilter);
+  }
+}
+
+function renderSpots(){
+  renderSpotFilter();
+  var box = document.getElementById('spotList');
+  box.innerHTML = '';
+  var q = spotQuery.trim().toLowerCase();
+  var list = SPOTS.filter(function(s){
+    if(spotFilter !== '全部' && s.city !== spotFilter) return false;
+    if(q){
+      var hay = s.name + ' ' + s.tag + ' ' + s.city + ' ' + (s.note || '');
+      if(hay.toLowerCase().indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+
+  if(list.length === 0){
+    var empty = document.createElement('div');
+    empty.className = 'spot-empty';
+    if(q && spotFilter !== '全部'){
+      empty.textContent = '「' + spotFilter + '」下没有匹配的景点，点「全部」再试';
+    }else if(q){
+      empty.textContent = '没有找到匹配「' + spotQuery.trim() + '」的景点';
+    }else{
+      empty.textContent = '暂无景点';
+    }
+    box.appendChild(empty);
+    return;
+  }
+
+  var groups = {};
+  list.forEach(function(s){
+    if(!groups[s.city]) groups[s.city] = [];
+    groups[s.city].push(s);
+  });
+
+  Object.keys(groups).forEach(function(city){
+    var h = document.createElement('div');
+    h.className = 'city-title';
+    h.textContent = city;
+    box.appendChild(h);
+
+    groups[city].forEach(function(s){
+      var el = document.createElement('div');
+      el.className = 'spot';
+      var pTxt = s.price === 0 ? '免费' : money(s.price);
+      var joined = spotDayIndexes(s.id);
+      var joinedTxt = joined.length
+        ? '<span class="joined">已加入 D' + joined.map(function(n){ return n + 1; }).join('、D') + '</span>'
+        : '';
+      el.innerHTML =
+        '<div class="info">'
+        + '<div class="nm">' + s.name + joinedTxt + '</div>'
+        + '<div class="meta"><span class="tag">' + s.tag + '</span>' + s.time
+        +   '<button class="nav" type="button">导航</button>'
+        + '</div>'
+        + '</div>'
+        + '<div class="p">' + pTxt + (s.price > 0 ? '<small>/人</small>' : '') + '</div>';
+      el.querySelector('.nav').onclick = function(){ navToSpot(s); };
+      var btn = document.createElement('button');
+      btn.className = 'add';
+      btn.textContent = '加入';
+      btn.onclick = function(){ openDayPicker(s.id); };
+      el.appendChild(btn);
+      box.appendChild(el);
+    });
+  });
+}
+
+/* =========================================================
+   添加弹层
+   ========================================================= */
+
+var addTargetDay = 0;
+var addKind = 'spot';
+
+function openAddSheet(dayIndex){
+  addTargetDay = dayIndex;
+  addKind = 'spot';
+  document.getElementById('sheetTitle').textContent = '添加到 D' + (dayIndex+1) + ' · ' + dayLabel(dayIndex);
+  document.getElementById('sheetMask').classList.add('on');
+  syncSeg();
+  renderSheetContent();
+}
+function syncSeg(){
+  var btns = document.querySelectorAll('#seg button');
+  for(var i=0;i<btns.length;i++){
+    btns[i].className = (btns[i].getAttribute('data-kind') === addKind) ? 'on' : '';
+  }
+}
+function renderSheetContent(){
+  var box = document.getElementById('sheetContent');
+  box.innerHTML = '';
+
+  if(addKind === 'spot'){
+    var city = state.days[addTargetDay] ? state.days[addTargetDay].city : '内乡';
+    var tip = document.createElement('div');
+    tip.className = 'ref-note';
+    tip.style.margin = '0 0 10px';
+    tip.textContent = '当前行程城市：' + city + '（其他城市也能加）';
+    box.appendChild(tip);
+
+    var ordered = SPOTS.slice().sort(function(a,b){
+      return (a.city === city ? -1 : 0) - (b.city === city ? -1 : 0);
+    });
+    ordered.forEach(function(s){
+      var b = document.createElement('button');
+      b.className = 'pick';
+      var pTxt = s.price === 0 ? '免费' : money(s.price);
+      b.innerHTML =
+        '<div class="info"><div class="nm">' + s.name + (s.city === city ? ' · 本城' : '') + '</div>'
+        + '<div class="meta">' + s.city + ' · ' + s.time + '</div></div>'
+        + '<div class="pr">' + pTxt + '</div>';
+      b.onclick = function(){
+        state.days[addTargetDay].city = s.city;
+        state.days[addTargetDay].items.push({ kind:'spot', spotId:s.id });
+        closeSheets();
+        renderAll();
+        toast('已加入 ' + s.name);
+      };
+      box.appendChild(b);
+    });
+  }
+
+  if(addKind === 'leg'){
+    LEGS.forEach(function(l){
+      var b = document.createElement('button');
+      b.className = 'pick';
+      b.innerHTML =
+        '<div class="info"><div class="nm">' + l.name + '</div>'
+        + '<div class="meta">' + l.dur + (l.note ? ' · ' + l.note : '') + '</div></div>'
+        + '<div class="pr">' + (l.cost === 0 ? '—' : money(l.cost)) + '</div>';
+      b.onclick = function(){
+        state.days[addTargetDay].items.push({ kind:'leg', legId:l.id });
+        closeSheets();
+        renderAll();
+        toast('已加入交通');
+      };
+      box.appendChild(b);
+    });
+  }
+
+  if(addKind === 'custom'){
+    box.innerHTML =
+      '<div class="field"><label>名称</label><input type="text" id="cName" placeholder="如：抵达南阳东、酒店休息、逛年货市场" /></div>'
+      + '<div class="field"><label>人均花费（可留空）</label><input type="number" id="cCost" min="0" placeholder="0" /></div>'
+      + '<div class="field"><label>备注（可留空）</label><input type="text" id="cNote" placeholder="如：19:26 到站，打车去酒店" /></div>'
+      + '<button class="btn-main" style="width:100%;padding:11px;border-radius:10px;margin-top:6px" id="cAdd">加入</button>';
+    document.getElementById('cAdd').onclick = function(){
+      var name = document.getElementById('cName').value.trim();
+      if(!name){ toast('先写个名称'); return; }
+      var cost = parseFloat(document.getElementById('cCost').value) || 0;
+      state.days[addTargetDay].items.push({
+        kind:'custom', name:name, cost:cost, note:document.getElementById('cNote').value.trim()
+      });
+      closeSheets();
+      renderAll();
+      toast('已加入');
+    };
+  }
+}
+
+/* =========================================================
+   加入某天
+   ========================================================= */
+
+var pendingSpotId = null;
+
+function openDayPicker(spotId){
+  pendingSpotId = spotId;
+  var box = document.getElementById('dayPicker');
+  box.innerHTML = '';
+  if(state.days.length === 0){
+    toast('先加一天');
+    return;
+  }
+  state.days.forEach(function(d, i){
+    var b = document.createElement('button');
+    b.innerHTML = 'D' + (i+1) + '<small>' + dayLabel(i) + '</small>';
+    b.onclick = function(){
+      var s = findSpot(pendingSpotId);
+      d.items.push({ kind:'spot', spotId:pendingSpotId });
+      d.city = s.city;
+      closeSheets();
+      renderAll();
+      toast(s.name + ' 已加入 D' + (i+1));
+    };
+    box.appendChild(b);
+  });
+  document.getElementById('dayMask').classList.add('on');
+}
+
+function closeSheets(){
+  document.getElementById('sheetMask').classList.remove('on');
+  document.getElementById('dayMask').classList.remove('on');
+}
+
+/* =========================================================
+   费用
+   ========================================================= */
+
+function calcCost(){
+  var ticket = 0, transport = 0;
+  state.days.forEach(function(d, i){
+    d.items.forEach(function(it){
+      if(it.kind === 'spot') ticket += spotPrice(findSpot(it.spotId));
+      if(it.kind === 'leg') transport += legPrice(findLeg(it.legId));
+      if(it.kind === 'custom') transport += (it.cost || 0) * persons();
+    });
+  });
+
+  var big;
+  var plan = currentPlan();
+  big = plan.price * (state.roundTrip ? 2 : 1)
+      * (state.travelers.adult + state.travelers.senior + state.travelers.child * 0.5);
+
+  var hotel = state.nights * state.hotelPrice * state.rooms;
+  var food = state.days.length * state.foodPrice * persons();
+
+  return {
+    big: big, transport: transport, ticket: ticket, hotel: hotel, food: food,
+    total: big + transport + ticket + hotel + food
+  };
+}
+
+function renderSummary(){
+  var el = document.getElementById('tripSummary');
+  if(!el) return;
+  var c = calcCost();
+  var spots = 0;
+  state.days.forEach(function(d){
+    d.items.forEach(function(it){ if(it.kind === 'spot') spots++; });
+  });
+  var per = c.total / Math.max(1, persons());
+  el.innerHTML =
+    '<div class="sum"><b>' + state.days.length + '</b><span>天</span></div>'
+    + '<div class="sum"><b>' + spots + '</b><span>景点</span></div>'
+    + '<div class="sum hi"><b>' + money(c.total) + '</b><span>合计</span></div>'
+    + '<div class="sum"><b>' + money(per) + '</b><span>人均</span></div>';
+}
+
+function renderCost(){
+  var c = calcCost();
+  var box = document.getElementById('costRows');
+  var rows = [
+    ['大交通（' + (state.roundTrip ? '往返' : '单程') + '）', c.big],
+    ['当地交通', c.transport],
+    ['门票', c.ticket],
+    ['住宿（' + state.nights + ' 晚 × ' + state.rooms + ' 间）', c.hotel],
+    ['餐饮（' + state.days.length + ' 天）', c.food]
+  ];
+  box.innerHTML = '';
+  rows.forEach(function(r){
+    var pct = c.total && r[1] > 0 ? Math.max(2, Math.round(r[1] / c.total * 100)) : 0;
+    var d = document.createElement('div');
+    d.className = 'cost-row';
+    d.innerHTML = '<div class="lbl">' + r[0] + '<div class="bar"><i style="width:' + pct + '%"></i></div></div>'
+      + '<div class="val">' + money(r[1]) + '</div>';
+    box.appendChild(d);
+  });
+
+  document.getElementById('totalAll').textContent = money(c.total);
+  document.getElementById('perPerson').textContent = '人均 ' + money(c.total / Math.max(1, persons()));
+  document.getElementById('perNight').textContent = '每晚 ' + money(state.hotelPrice);
+}
+
+/* =========================================================
+   模板
+   ========================================================= */
+
+function loadTemplate(){
+  var days = [];
+  function mk(city, items){ days.push({ city:city, items:items }); }
+
+  mk('南阳', [
+    { kind:'custom', name:'四地出发，南阳东汇合', cost:0, note:'先到的在站旁客运站等，晚到的打车去酒店' },
+    { kind:'custom', name:'入住 + 晚餐（方城烩面/黄牛肉汤）', cost:0, note:'' }
+  ]);
+  mk('南阳', [
+    { kind:'spot', spotId:'wuhou' },
+    { kind:'spot', spotId:'hanhua' },
+    { kind:'leg', legId:'ny-neixiang' }
+  ]);
+  mk('内乡', [
+    { kind:'spot', spotId:'xianya' },
+    { kind:'custom', name:'县衙古街逛年货', cost:0, note:'尝缸炉烧饼' }
+  ]);
+  mk('内乡', [
+    { kind:'spot', spotId:'baotianman' }
+  ]);
+  mk('洛阳', [
+    { kind:'spot', spotId:'shizicun' },
+    { kind:'leg', legId:'neixiang-ny' },
+    { kind:'leg', legId:'ny-luoyang' },
+    { kind:'spot', spotId:'luoyi' }
+  ]);
+  mk('洛阳', [
+    { kind:'spot', spotId:'longmen' },
+    { kind:'spot', spotId:'baima' }
+  ]);
+  mk('登封', [
+    { kind:'spot', spotId:'shaolin' },
+    { kind:'leg', legId:'dengfeng-zz' }
+  ]);
+  mk('开封', [
+    { kind:'spot', spotId:'qingming' },
+    { kind:'spot', spotId:'kaifengfu' }
+  ]);
+
+  state.days = days;
+  state.nights = days.length - 1;
+  renderAll();
+  toast('已载入 8 天模板，可随意修改');
+}
+
+/* =========================================================
+   导出
+   ========================================================= */
+
+function buildText(){
+  var plan = currentPlan();
+  var c = calcCost();
+  var lines = [];
+  lines.push('豫你同行 · ' + ORIGINS[state.origin].name + '出发');
+  lines.push('出发 ' + state.startDate + ' · ' + state.days.length + ' 天 ' + state.nights + ' 晚');
+  lines.push('同行：成人 ' + state.travelers.adult + ' / 儿童 ' + state.travelers.child + ' / 老人 ' + state.travelers.senior);
+  lines.push('大交通：' + plan.label + '（' + plan.dur + '，' + plan.arrive + '，' + money(plan.price) + '/人）');
+  lines.push('');
+  state.days.forEach(function(d, i){
+    lines.push('D' + (i+1) + '  ' + dayLabel(i) + '  ' + d.city);
+    if(d.items.length === 0) lines.push('  （未安排）');
+    d.items.forEach(function(it){
+      var name = '', extra = '';
+      if(it.kind === 'spot'){
+        var s = findSpot(it.spotId); if(!s) return;
+        name = s.name; extra = s.price ? money(s.price) + '/人' : '免费';
+      }else if(it.kind === 'leg'){
+        var l = findLeg(it.legId); if(!l) return;
+        name = l.name; extra = l.cost ? money(l.cost) + '/人' : '';
+      }else{
+        name = it.name; extra = it.cost ? money(it.cost) + '/人' : '';
+      }
+      lines.push('  · ' + name + (extra ? '（' + extra + '）' : '') + (it.note || ''));
+    });
+    if(d.note) lines.push('  ✎ ' + d.note);
+  });
+  lines.push('');
+  lines.push('费用合计 ' + money(c.total) + '，人均 ' + money(c.total / Math.max(1, persons())));
+  lines.push('（票价为参考值，以 12306 与景区公告为准）');
+  return lines.join('\n');
+}
+
+function openExport(){
+  document.getElementById('exportText').value = buildText();
+  document.getElementById('exportImgWrap').classList.remove('on');
+  document.getElementById('exportMask').classList.add('on');
+}
+
+/* 把当前行程渲染成一张竖版卡片图（纯 Canvas，离线可用）。
+   超长文本按可用宽度截断加省略号，避免出框。 */
+function exportImage(){
+  var plan = currentPlan();
+  var c = calcCost();
+  var W = 750, PAD = 56;
+  var HEAD_H = 152, DAY_H = 24, ITEM_H = 36, GAP = 16, FOOT_H = 150;
+  var MAX_ITEMS = 8;
+
+  var blocks = [];
+  var bodyH = 0;
+  state.days.forEach(function(d, i){
+    var items = [];
+    if(d.items.length === 0){
+      items.push('（未安排）');
+    }else{
+      var cnt = Math.min(d.items.length, MAX_ITEMS);
+      for(var k=0;k<cnt;k++){
+        var it = d.items[k], nm = '';
+        if(it.kind === 'spot'){ var s = findSpot(it.spotId); nm = s ? s.name : '景点'; }
+        else if(it.kind === 'leg'){ var l = findLeg(it.legId); nm = l ? l.name : '交通'; }
+        else nm = it.name || '自定义';
+        items.push(nm);
+      }
+      if(d.items.length > MAX_ITEMS) items.push('… 另 ' + (d.items.length - MAX_ITEMS) + ' 项');
+    }
+    if(d.note) items.push('※ ' + d.note);
+    blocks.push({ i:i, d:d, items:items });
+    bodyH += DAY_H + items.length * ITEM_H + GAP;
+  });
+
+  var H = Math.ceil(PAD + HEAD_H + bodyH + FOOT_H + PAD);
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var g = cv.getContext('2d');
+
+  var SERIF = '"Songti SC","STSong","Source Han Serif SC","Noto Serif SC","SimSun",serif';
+  var SANS = '-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif';
+  var INK = '#1B1917', INK2 = '#4B433A', INK3 = '#6C6357', RED = '#8C1F28', LINE = 'rgba(120,62,40,.18)';
+
+  g.fillStyle = '#FAF8F1';
+  g.fillRect(0, 0, W, H);
+
+  g.strokeStyle = LINE; g.lineWidth = 1;
+  g.strokeRect(PAD/2, PAD/2, W - PAD, H - PAD);
+
+  g.textBaseline = 'alphabetic';
+  g.textAlign = 'left';
+  var y = PAD;
+
+  g.fillStyle = RED;
+  g.font = '700 44px ' + SERIF;
+  g.fillText('豫你同行', PAD, y + 48);
+
+  g.fillStyle = INK3;
+  g.font = '400 20px ' + SANS;
+  g.fillText(ORIGINS[state.origin].name + ' 出发 · ' + state.startDate + ' 起 · '
+    + state.days.length + ' 天 ' + state.nights + ' 晚', PAD, y + 88);
+
+  y += 118;
+  g.strokeStyle = LINE;
+  g.beginPath(); g.moveTo(PAD, y); g.lineTo(W - PAD, y); g.stroke();
+  y += 34;
+
+  function fit(txt, font, maxW){
+    g.font = font;
+    if(g.measureText(txt).width <= maxW) return txt;
+    var s = txt;
+    while(s.length > 1 && g.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+    return s + '…';
+  }
+
+  blocks.forEach(function(b){
+    g.fillStyle = RED;
+    g.font = '700 24px ' + SERIF;
+    g.textAlign = 'left';
+    g.fillText('D' + (b.i + 1), PAD, y);
+
+    g.fillStyle = INK2;
+    g.font = '400 18px ' + SANS;
+    var head = dayLabel(b.i) + '  ' + b.d.city;
+    g.fillText(fit(head, '400 18px ' + SANS, W - PAD*2 - 70), PAD + 56, y);
+    y += DAY_H;
+
+    b.items.forEach(function(nm){
+      g.fillStyle = INK3;
+      g.beginPath(); g.arc(PAD + 62, y - 6, 2.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = INK;
+      g.font = '400 19px ' + SANS;
+      g.fillText(fit(nm, '400 19px ' + SANS, W - PAD*2 - 90), PAD + 76, y);
+      y += ITEM_H;
+    });
+    y += GAP;
+  });
+
+  g.strokeStyle = LINE;
+  g.beginPath(); g.moveTo(PAD, y); g.lineTo(W - PAD, y); g.stroke();
+  y += 40;
+
+  g.textAlign = 'left';
+  g.fillStyle = INK3;
+  g.font = '400 17px ' + SANS;
+  g.fillText('费用合计', PAD, y);
+
+  g.fillStyle = RED;
+  g.font = '700 34px ' + SERIF;
+  g.textAlign = 'right';
+  g.fillText(money(c.total), W - PAD, y + 6);
+
+  g.fillStyle = INK3;
+  g.font = '400 16px ' + SANS;
+  g.textAlign = 'left';
+  g.fillText('人均 ' + money(c.total / Math.max(1, persons())), PAD, y + 40);
+
+  g.textAlign = 'center';
+  g.font = '400 14px ' + SANS;
+  g.fillText('票价为参考值，以 12306 与景区公告为准', W / 2, H - PAD / 2 - 10);
+
+  document.getElementById('exportImg').src = cv.toDataURL('image/png');
+  document.getElementById('exportImgWrap').classList.add('on');
+  toast('图片已生成，长按可保存');
+}
+
+/* =========================================================
+   杂项
+   ========================================================= */
+
+function toast(msg, actionText, actionFn){
+  var t = document.getElementById('toast');
+  t.innerHTML = '';
+  var s = document.createElement('span');
+  s.textContent = msg;
+  t.appendChild(s);
+
+  if(actionText && actionFn){
+    var b = document.createElement('button');
+    b.className = 'toast-act';
+    b.type = 'button';
+    b.textContent = actionText;
+    b.onclick = function(e){
+      e.stopPropagation();
+      clearTimeout(t._timer);
+      t.classList.remove('on', 'has-act');
+      actionFn();
+    };
+    t.appendChild(b);
+    t.classList.add('has-act');
+  }else{
+    t.classList.remove('has-act');
+  }
+
+  t.classList.add('on');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(function(){
+    t.classList.remove('on', 'has-act');
+  }, actionText ? 5200 : 1700);
+}
+
+function findSpot(id){
+  for(var i=0;i<SPOTS.length;i++) if(SPOTS[i].id === id) return SPOTS[i];
+  return null;
+}
+
+/* 该景点被安排进了哪几天（返回 0 基下标数组） */
+function spotDayIndexes(spotId){
+  var arr = [];
+  state.days.forEach(function(d, i){
+    for(var k=0;k<d.items.length;k++){
+      var it = d.items[k];
+      if(it.kind === 'spot' && it.spotId === spotId){ arr.push(i); break; }
+    }
+  });
+  return arr;
+}
+function findLeg(id){
+  for(var i=0;i<LEGS.length;i++) if(LEGS[i].id === id) return LEGS[i];
+  return null;
+}
+
+function renderAll(){
+  renderSetup();
+  renderPlans();
+  renderSummary();
+  renderDays();
+  renderCost();
+  renderSpots();
+  save();
+}
+
+/* =========================================================
+   事件绑定
+   ========================================================= */
+
+document.addEventListener('click', function(e){
+  var target = e.target;
+
+  if(target.closest('.tabs button')){
+    var tab = target.closest('.tabs button').getAttribute('data-tab');
+    var tabs = document.querySelectorAll('.tabs button');
+    for(var i=0;i<tabs.length;i++) tabs[i].className = tabs[i].getAttribute('data-tab') === tab ? 'on' : '';
+    var pages = document.querySelectorAll('.page');
+    for(var j=0;j<pages.length;j++) pages[j].className = 'page' + (pages[j].id === 'page-' + tab ? ' on' : '');
+    window.scrollTo(0,0);
+    return;
+  }
+
+  if(target.closest('[data-nights]')){
+    var d = parseInt(target.closest('[data-nights]').getAttribute('data-nights'), 10);
+    state.nights = Math.min(20, Math.max(0, state.nights + d));
+    while(state.days.length < state.nights + 1){
+      state.days.push({ city: state.days.length ? state.days[state.days.length-1].city : '内乡', items:[] });
+    }
+    while(state.days.length > state.nights + 1 && state.days.length > 1){
+      state.days.pop();
+    }
+    renderAll();
+    return;
+  }
+
+  if(target.closest('[data-trav]')){
+    var spec = target.closest('[data-trav]').getAttribute('data-trav').split(':');
+    var key = spec[0], dd = parseInt(spec[1], 10);
+    var next = state.travelers[key] + dd;
+    if(next < 0) next = 0;
+    if(persons() + dd < 1) return;
+    state.travelers[key] = next;
+    renderAll();
+    return;
+  }
+});
+
+document.getElementById('startDate').onchange = function(e){
+  state.startDate = e.target.value || '2027-02-06';
+  renderAll();
+};
+document.getElementById('roundTrip').onchange = function(e){
+  state.roundTrip = e.target.checked;
+  renderAll();
+};
+document.getElementById('hotelPrice').onchange = function(e){
+  state.hotelPrice = Math.max(0, parseInt(e.target.value, 10) || 0);
+  renderAll();
+};
+document.getElementById('rooms').onchange = function(e){
+  state.rooms = Math.max(1, parseInt(e.target.value, 10) || 1);
+  renderAll();
+};
+document.getElementById('foodPrice').onchange = function(e){
+  state.foodPrice = Math.max(0, parseInt(e.target.value, 10) || 0);
+  renderAll();
+};
+
+document.getElementById('btnAddDay').onclick = function(){
+  state.days.push({ city: state.days.length ? state.days[state.days.length-1].city : '内乡', items:[] });
+  if(state.days.length > state.nights + 1) state.nights = state.days.length - 1;
+  renderAll();
+  toast('已加一天');
+};
+
+document.getElementById('loadTemplate').onclick = function(){
+  if(state.days.length && !confirm('会覆盖当前日程，确定载入模板？')) return;
+  loadTemplate();
+};
+
+document.getElementById('clearAll').onclick = function(){
+  if(!confirm('清空所有行程？')) return;
+  state.days = [];
+  state.nights = 1;
+  renderAll();
+};
+
+document.getElementById('btnExport').onclick = openExport;
+document.getElementById('exportClose').onclick = function(){
+  document.getElementById('exportMask').classList.remove('on');
+};
+document.getElementById('btnCopy').onclick = function(){
+  var ta = document.getElementById('exportText');
+  ta.focus(); ta.select();
+  try{
+    document.execCommand('copy');
+    toast('已复制');
+  }catch(e){
+    toast('长按文本框手动复制');
+  }
+};
+document.getElementById('btnExportImg').onclick = function(){
+  try{ exportImage(); }
+  catch(e){ toast('生成失败：' + (e.message || e)); }
+};
+
+/* 景点搜索：输入即过滤，清除按钮仅在有关键字时显示 */
+(function(){
+  var input = document.getElementById('spotSearch');
+  var clearBtn = document.getElementById('spotSearchClear');
+  if(!input) return;
+  input.oninput = function(){
+    spotQuery = input.value || '';
+    clearBtn.style.display = spotQuery ? '' : 'none';
+    renderSpots();
+  };
+  clearBtn.onclick = function(){
+    input.value = '';
+    spotQuery = '';
+    clearBtn.style.display = 'none';
+    renderSpots();
+    input.focus();
+  };
+})();
+
+document.getElementById('sheetClose').onclick = closeSheets;
+document.getElementById('dayMaskClose').onclick = closeSheets;
+document.getElementById('sheetMask').onclick = function(e){
+  if(e.target === this) closeSheets();
+};
+document.getElementById('dayMask').onclick = function(e){
+  if(e.target === this) closeSheets();
+};
+document.getElementById('exportMask').onclick = function(e){
+  if(e.target === this) this.classList.remove('on');
+};
+
+var segBtns = document.querySelectorAll('#seg button');
+for(var k=0;k<segBtns.length;k++){
+  segBtns[k].onclick = function(){
+    addKind = this.getAttribute('data-kind');
+    syncSeg();
+    renderSheetContent();
+  };
+}
+
+/* =========================================================
+   12306 实时查票（仅此页联网；浏览器中不可用，需 App 环境）
+   ========================================================= */
+
+var STATIONS = null;
+var stationMap = {};
+var queryEndpoint = 'queryG';
+var sessionWarmed = false;
+var lastTrains = [];
+var trainFilter = 'all';
+var trainDate = '';
+var lastTrainRows = null;
+var lastTrainMap = null;
+
+var QUICK_ROUTES = [
+  ['温州','内乡'],['温州南','郑州东'],['郑州东','南阳东'],
+  ['吉安西','武汉'],['汉口','南阳东'],['上饶','郑州东'],
+  ['南阳东','洛阳龙门'],['郑州东','开封北'],['南昌','内乡'],['瑞安','温州南'],
+  ['余干','上饶'],['鹰潭北','郑州东'],['鹰潭','南昌']
+];
+
+/* 余票字段索引（leftTicket 接口 | 分隔） */
+var SEAT_FIELDS = [
+  ['商务座', 32], ['一等座', 31], ['二等座', 30], ['高级软卧', 21],
+  ['软卧', 23], ['动卧', 33], ['硬卧', 28], ['硬座', 29], ['无座', 26]
+];
+/* 票价接口返回键 */
+var PRICE_NAMES = [
+  ['A9','商务座'],['PZ','特等座'],['M','一等座'],['O','二等座'],
+  ['A6','高级软卧'],['A4','软卧'],['F','动卧'],['A3','硬卧'],
+  ['A2','软座'],['A1','硬座'],['WZ','无座']
+];
+
+/* ---- 网桥：App 内由 AndroidNet 执行请求，绕开浏览器跨域限制 ---- */
+var netCbSeq = 0;
+var netCallbacks = {};
+window.__netResult = function(id, ok, body){
+  var cb = netCallbacks[id];
+  if(cb){ delete netCallbacks[id]; cb(ok, body); }
+};
+
+function netGet(url){
+  return new Promise(function(resolve, reject){
+    if(!window.AndroidNet || !window.AndroidNet.get){
+      reject(new Error('no-bridge'));
+      return;
+    }
+    var id = 'cb' + (++netCbSeq);
+    var done = false;
+    /* 兜底超时：原生层若因异常没有回调，避免界面永远停在"正在查询" */
+    var timer = setTimeout(function(){
+      if(done) return;
+      done = true;
+      delete netCallbacks[id];
+      reject(new Error('请求超时，12306 响应较慢，请重试'));
+    }, 30000);
+
+    netCallbacks[id] = function(ok, body){
+      if(done) return;
+      done = true;
+      clearTimeout(timer);
+      if(ok) resolve(body); else reject(new Error(body || '网络请求失败'));
+    };
+    try{ window.AndroidNet.get(url, id); }
+    catch(e){ done = true; clearTimeout(timer); delete netCallbacks[id]; reject(e); }
+  });
+}
+
+function setQStatus(msg, isErr){
+  var el = document.getElementById('qStatus');
+  el.textContent = msg || '';
+  el.style.color = isErr ? '#A8461F' : '';
+}
+
+function netFail(err){
+  if(err && err.message === 'no-bridge'){
+    setQStatus('当前在浏览器中打开，无法联网查票；打包成 App 后即可使用', true);
+  }else if(err && err.message === 'SESSION_EXPIRED'){
+    setQStatus('12306 会话获取失败（弱网下初始化较慢），请稍后重试', true);
+  }else{
+    setQStatus('联网失败：' + (err && err.message ? err.message : err) + '，请检查网络后重试', true);
+  }
+}
+
+/* ---- 车站库：站名 → 电报码 ---- */
+function loadStations(){
+  if(STATIONS) return Promise.resolve();
+  return netGet('https://www.12306.cn/index/script/core/common/station_name.js').then(function(txt){
+    var body = txt.substring(txt.indexOf('=') + 1);
+    var parts = body.split('@');
+    STATIONS = [];
+    stationMap = {};
+    for(var i=0;i<parts.length;i++){
+      var f = parts[i].split('|');
+      if(f.length < 3 || !f[1] || !f[2]) continue;
+      STATIONS.push({ name:f[1], code:f[2] });
+      stationMap[f[1]] = f[2];
+    }
+  });
+}
+
+/* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
+var APP_VER = '2.1.6';
+function updateEnvDiag(){
+  var el = document.getElementById('qEnv');
+  if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
+  var n = -1;
+  try{ if(window.AndroidNet.cookieCount) n = window.AndroidNet.cookieCount(); }catch(e){}
+  el.className = 'q-env';
+  el.textContent = 'App 环境 · 版本 ' + APP_VER + ' · 会话 Cookie ' + (n >= 0 ? n + ' 项' : '未知');
+}
+
+/* ---- 会话预热：12306 需先访问 init 页写 Cookie ----
+   init 页较大，弱网下容易超时；失败不应阻断查询，
+   查票接口本身多数情况下可直接返回。 */
+function warmSession(){
+  if(sessionWarmed) return Promise.resolve();
+  return netGet('https://kyfw.12306.cn/otn/leftTicket/init').then(function(){
+    sessionWarmed = true;
+    updateEnvDiag();
+  }).catch(function(){
+    sessionWarmed = true;
+    updateEnvDiag();
+  });
+}
+
+function doQuery(fromCode, toCode, date, retried){
+  var url = 'https://kyfw.12306.cn/otn/leftTicket/' + queryEndpoint
+    + '?leftTicketDTO.train_date=' + date
+    + '&leftTicketDTO.from_station=' + fromCode
+    + '&leftTicketDTO.to_station=' + toCode
+    + '&purpose_codes=ADULT';
+  return netGet(url).then(function(body){
+    var data;
+    /* 去掉可能存在的 BOM 与首尾空白，避免 JSON.parse 直接失败 */
+    body = String(body == null ? '' : body).replace(/^\uFEFF/, '').trim();
+    try{ data = JSON.parse(body); }catch(e){
+      throw new Error('12306 返回异常：' + body.slice(0, 80).replace(/\s+/g, ' '));
+    }
+    /* 12306 偶尔会要求换查询端点（c_url），跟随一次 */
+    if(data && typeof data.c_url === 'string' && data.c_url.indexOf('leftTicket/') === 0){
+      var want = data.c_url.split('/')[1];
+      if(want && want !== queryEndpoint && !retried){
+        queryEndpoint = want;
+        return doQuery(fromCode, toCode, date, true);
+      }
+    }
+    return data;
+  });
+}
+
+function parseDurationMin(s){
+  var p = (s || '0:0').split(':');
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+}
+
+/* 车次类型：G/C 高铁、D 动车，其余（K/T/Z/纯数字）为普速绿皮 */
+function trainKind(code){
+  var c = (code || '').charAt(0).toUpperCase();
+  if(c === 'G' || c === 'C') return { key:'hs', label:'高铁' };
+  if(c === 'D') return { key:'d', label:'动车' };
+  return { key:'slow', label:'普速' };
+}
+
+/* 先预热会话再查；若 12306 返回 HTML 错误页（说明会话 Cookie 没生效），
+   强制重新预热一次并重试，避免用户手动再点一遍 */
+function attemptQuery(fc, tc, date, retried){
+  return warmSession().then(function(){
+    return doQuery(fc, tc, date, false);
+  }).catch(function(err){
+    var msg = (err && err.message) || '';
+    if(err && err.message === 'no-bridge') throw err;
+    if(!retried && (msg === 'SESSION_EXPIRED' || /DOCTYPE|XHTML|<html/i.test(msg))){
+      sessionWarmed = false;
+      setQStatus('会话失效，正在重新连接 12306…');
+      return netGet('https://kyfw.12306.cn/otn/leftTicket/init').then(function(){
+        sessionWarmed = true;
+        return doQuery(fc, tc, date, true);
+      });
+    }
+    throw err;
+  });
+}
+
+/* 站名容错：精确匹配优先，否则按包含关系取最短匹配（如「鹰潭市」→「鹰潭」） */
+function resolveStation(name){
+  if(!name) return null;
+  if(stationMap[name]) return name;
+  if(name.length < 2) return null;
+  var hit = null;
+  for(var k in stationMap){
+    if(k.indexOf(name) >= 0 && (!hit || k.length < hit.length)) hit = k;
+  }
+  return hit;
+}
+
+function queryTrains(){
+  var fromName = document.getElementById('qFrom').value.trim();
+  var toName = document.getElementById('qTo').value.trim();
+  var date = document.getElementById('qDate').value;
+  if(!fromName || !toName){ setQStatus('请填写出发站和到达站', true); return; }
+  if(!date){ setQStatus('请选择乘车日期', true); return; }
+  document.getElementById('qResults').innerHTML = '';
+  setQStatus('正在准备…');
+
+  var ctx = null;
+  loadStations().then(function(){
+    var fKey = resolveStation(fromName), tKey = resolveStation(toName);
+    var fc = fKey ? stationMap[fKey] : null, tc = tKey ? stationMap[tKey] : null;
+    if(!fc){ setQStatus('找不到车站「' + fromName + '」，请填写标准站名（如「鹰潭」「内乡」）', true); return null; }
+    if(!tc){ setQStatus('找不到车站「' + toName + '」，请填写标准站名（如「鹰潭」「内乡」）', true); return null; }
+    fromName = fKey;
+    toName = tKey;
+    ctx = { fc: fc, tc: tc };
+    setQStatus('正在查询 ' + fromName + ' → ' + toName + ' …');
+    return attemptQuery(fc, tc, date, false);
+  }).then(function(data){
+    if(!data || !ctx) return;
+    /* 12306 新版返回 body 顶层是 httpstatus，旧版是 status；两者都认 */
+    var okStatus = (data.status === true) || (data.httpstatus === 200);
+    if(!okStatus || !data.data || !data.data.result){
+      var m = data && data.messages;
+      if(m && m.join) m = m.join('；');
+      setQStatus('查询失败：' + (m || '日期可能超出 15 天预售期'), true);
+      return;
+    }
+    /* 没有直达车次时，自动尝试经大站中转 */
+    if(data.data.result.length === 0){
+      return queryTransfer(ctx.fc, ctx.tc, fromName, toName, date).then(function(combos){
+        renderTransfers(combos, fromName, toName, date);
+      });
+    }
+    renderTrains(data.data, date);
+  }).catch(function(err){
+    if(err) netFail(err);
+  });
+}
+
+/* ================= 中转查询 =================
+   12306 官方中转接口对非浏览器请求返回"系统忙"（实测），
+   因此改为自算：对若干全国性枢纽分别查两段再拼接。 */
+var TRANSFER_HUBS = [
+  { name:'郑州', code:'ZZF' },
+  { name:'武汉', code:'WHN' },
+  { name:'南昌', code:'NCG' },
+  { name:'西安', code:'XAY' }
+];
+
+function qHmToMin(hm){
+  var p = (hm || '0:0').split(':');
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+}
+function qMinToHm(m){
+  m = Math.max(0, Math.round(m));
+  var d = Math.floor(m / 1440), r = m % 1440;
+  var h = Math.floor(r / 60), mi = r % 60;
+  return (d > 0 ? d + '天' : '') + (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+}
+
+/* 把 12306 的一行结果解析成车次对象（直达渲染与中转拼接共用，唯一解析入口） */
+function qParseRow(row, map){
+  var f = row.split('|');
+  var t = {
+    code: f[3],
+    from: map[f[6]] || f[6],
+    to: map[f[7]] || f[7],
+    start: f[8] || '--:--', arrive: f[9] || '--:--', lishi: f[10] || '--',
+    canBuy: f[11] === 'Y',
+    trainNo: f[2], fromNo: f[16], toNo: f[17], seatTypes: f[35],
+    dayOffset: 0, priceYuan: 0,
+    kind: trainKind(f[3]),
+    seats: []
+  };
+  var startMin = qHmToMin(t.start);
+  t.dayOffset = Math.floor((startMin + parseDurationMin(t.lishi)) / 1440);
+  SEAT_FIELDS.forEach(function(sf){
+    var v = f[sf[1]];
+    if(v === '' || v == null) return;
+    t.seats.push({ name: sf[0], val: v });
+  });
+  return t;
+}
+
+/* 查中转组合：A → 枢纽 → C */
+function queryTransfer(fc, tc, fromName, toName, date){
+  var hubs = TRANSFER_HUBS.filter(function(h){ return h.code !== fc && h.code !== tc; });
+  var combos = [];
+  var i = 0;
+
+  function nextHub(){
+    if(i >= hubs.length) return Promise.resolve(combos);
+    var hub = hubs[i++];
+    setQStatus('未查到直达，正在查中转：经 ' + hub.name + '（' + i + '/' + hubs.length + '）…');
+
+    return doQuery(fc, hub.code, date, false).catch(function(){ return null; })
+      .then(function(d1){
+        if(!d1 || !d1.data || !d1.data.result || !d1.data.result.length) return null;
+        var legs1 = d1.data.result.map(function(r){ return qParseRow(r, d1.data.map || {}); })
+          .filter(function(t){ return t.canBuy; }).slice(0, 8);
+        if(!legs1.length) return null;
+
+        /* 间隔 180ms，避免触发 12306 频率限制 */
+        return new Promise(function(res){ setTimeout(res, 180); })
+          .then(function(){ return doQuery(hub.code, tc, date, false).catch(function(){ return null; }); })
+          .then(function(d2){
+            if(!d2 || !d2.data || !d2.data.result || !d2.data.result.length) return null;
+            var legs2 = d2.data.result.map(function(r){ return qParseRow(r, d2.data.map || {}); })
+              .filter(function(t){ return t.canBuy; }).slice(0, 8);
+            if(!legs2.length) return null;
+
+            legs1.forEach(function(a){
+              var aArr = qHmToMin(a.start) + parseDurationMin(a.lishi) + a.dayOffset * 1440;
+              legs2.forEach(function(b){
+                var bDep = qHmToMin(b.start) + b.dayOffset * 1440;
+                var gap = bDep - aArr;
+                if(gap < 15 || gap > 360) return;   /* 换乘至少 15 分钟，最多等 6 小时 */
+                combos.push({
+                  hub: hub, a: a, b: b, wait: gap,
+                  total: bDep + parseDurationMin(b.lishi) - qHmToMin(a.start)
+                });
+              });
+            });
+            return null;
+          });
+      })
+      .then(function(){ return nextHub(); });
+  }
+  return nextHub();
+}
+
+function renderTransfers(combos, fromName, toName, date){
+  var box = document.getElementById('qResults');
+  if(!combos.length){
+    box.innerHTML = '';
+    setQStatus('未查到直达，也没有找到合适的中转组合；可改查临近大站（如郑州东 / 南阳东）', true);
+    return;
+  }
+  combos.sort(function(x, y){ return x.total - y.total; });
+
+  /* 每个枢纽最多保留 2 个方案，避免同站刷屏 */
+  var cnt = {}, picked = [];
+  combos.forEach(function(c){
+    cnt[c.hub.code] = cnt[c.hub.code] || 0;
+    if(cnt[c.hub.code] < 2){ picked.push(c); cnt[c.hub.code]++; }
+  });
+  picked = picked.slice(0, 6);
+
+  var html = '<div class="card" style="margin-bottom:10px">'
+    + '<h2>中转方案 <span class="hint">' + date + ' · 未查到直达</span></h2>';
+  picked.forEach(function(c){
+    html += '<div class="xfer-card">'
+      + '<div class="xfer-top"><b>经 ' + c.hub.name + ' 中转</b>'
+      + '<span>全程 ' + qMinToHm(c.total) + ' · 等待 ' + qMinToHm(c.wait) + '</span></div>'
+      + '<div class="xfer-leg"><span class="xc">' + c.a.code + '</span>'
+      + '<span class="xt">' + fromName + ' ' + c.a.start + '</span><span class="xs">→</span>'
+      + '<span class="xt">' + c.hub.name + ' ' + c.a.arrive + '</span>'
+      + '<span class="xs">历时 ' + c.a.lishi + '</span></div>'
+      + '<div class="xfer-wait">' + c.hub.name + ' 站内换乘，等待 ' + qMinToHm(c.wait) + '</div>'
+      + '<div class="xfer-leg"><span class="xc">' + c.b.code + '</span>'
+      + '<span class="xt">' + c.hub.name + ' ' + c.b.start + '</span><span class="xs">→</span>'
+      + '<span class="xt">' + toName + ' ' + c.b.arrive + '</span>'
+      + '<span class="xs">历时 ' + c.b.lishi + '</span></div>'
+      + '</div>';
+  });
+  html += '</div>';
+  box.innerHTML = html;
+  setQStatus('未查到直达，已找到 ' + picked.length + ' 个中转方案');
+}
+
+function renderTrains(data, date){
+  var map = data.map || {};
+  var list = data.result || [];
+  lastTrains = [];
+  lastTrainRows = list;
+  lastTrainMap = map;
+  trainDate = date;
+  var box = document.getElementById('qResults');
+  if(list.length === 0){
+    box.innerHTML = '';
+    setQStatus('当日没有查到车次，可换个日期或换临近大站（如郑州东/南阳东）试试', true);
+    return;
+  }
+  var html = '', shown = 0;
+  list.forEach(function(row, i){
+    var t = qParseRow(row, map);
+    lastTrains.push(t);
+
+    var show = !(trainFilter === 'hs' && t.kind.key === 'slow')
+            && !(trainFilter === 'slow' && t.kind.key !== 'slow');
+    if(!show) return;
+    shown++;
+
+    html += '<div class="train">'
+      + '<div class="t1"><span class="tno">' + t.code + '</span>'
+      + '<span class="tbadge ' + t.kind.key + '">' + t.kind.label + '</span>'
+      + '<span class="tsta">' + t.from + ' → ' + t.to + '</span></div>'
+      + '<div class="t1"><span class="ttime">' + t.start + '</span>'
+      + '<span class="tarr">发</span>'
+      + '<span class="ttime">' + t.arrive + '</span>'
+      + (t.dayOffset > 0 ? '<span class="plus">+' + t.dayOffset + '天</span>' : '')
+      + '<span class="tarr">到 · 历时 ' + t.lishi + '</span></div>'
+      + '<div class="seats">';
+    if(!t.canBuy) html += '<span class="seat none">暂不可购</span>';
+    t.seats.forEach(function(s){
+      var cls = (s.val === '无' || s.val === '--') ? 'none' : (/^(有|\d+)$/.test(s.val) ? 'has' : '');
+      html += '<span class="seat ' + cls + '">' + s.name + ' ' + s.val + '</span>';
+    });
+    if(t.seats.length === 0 && t.canBuy) html += '<span class="seat">余票信息暂无</span>';
+    html += '</div>';
+    if(t.kind.key === 'slow' && parseDurationMin(t.lishi) >= 300){
+      html += '<div class="tarr" style="margin-top:5px">绿皮长途：过夜建议选硬卧 / 软卧，老人小孩尽量订下铺</div>';
+    }
+    html += '<div class="price-line" id="price' + i + '"></div>'
+      + '<div class="ops2">'
+      + '<button data-price="' + i + '">查票价</button>'
+      + '<button data-add="' + i + '">加入行程</button>'
+      + '</div></div>';
+  });
+  box.innerHTML = html || '<div class="empty">该类型暂无车次，点“全部”看看</div>';
+  var hs = 0, slow = 0;
+  lastTrains.forEach(function(t){ if(t.kind.key === 'slow') slow++; else hs++; });
+  var msg = date + ' 共 ' + list.length + ' 趟（高铁动车 ' + hs + ' · 普速 ' + slow + '）';
+  if(shown !== list.length) msg += '，当前显示 ' + shown + ' 趟';
+  setQStatus(msg);
+}
+
+function queryPrice(i){
+  var t = lastTrains[i];
+  if(!t) return;
+  var el = document.getElementById('price' + i);
+  el.className = 'price-line on';
+  el.textContent = '正在查票价…';
+  var url = 'https://kyfw.12306.cn/otn/leftTicket/queryTicketPrice?train_no=' + t.trainNo
+    + '&from_station_no=' + t.fromNo
+    + '&to_station_no=' + t.toNo
+    + '&seat_types=' + (t.seatTypes || '')
+    + '&train_date=' + document.getElementById('qDate').value;
+  netGet(url).then(function(body){
+    var data;
+    try{ data = JSON.parse(body); }catch(e){ el.textContent = '票价数据解析失败'; return; }
+    if(!data || data.status !== true || !data.data){ el.textContent = '未查到票价'; return; }
+    var d = data.data;
+    var parts = [];
+    PRICE_NAMES.forEach(function(pn){
+      var v = d[pn[0]];
+      if(v == null || v === '') return;
+      if(typeof v === 'number') v = '¥' + v;
+      parts.push(pn[1] + ' ' + v);
+    });
+    el.textContent = parts.length ? parts.join('　·　') : '未查到票价';
+    /* 记一个代表价供费用估算：二等座 > 硬座 > 硬卧 > 其余 */
+    var pick = d.O || d.A1 || d.A3;
+    if(pick == null){
+      for(var k2 = 0; k2 < PRICE_NAMES.length; k2++){
+        var v2 = d[PRICE_NAMES[k2][0]];
+        if(v2 != null && v2 !== ''){ pick = v2; break; }
+      }
+    }
+    var num = parseFloat(String(pick).replace(/[^0-9.]/g, ''));
+    if(!isNaN(num)) t.priceYuan = num;
+  }).catch(function(){
+    el.textContent = '票价查询失败，请重试';
+  });
+}
+
+function addTrainToTrip(i){
+  var t = lastTrains[i];
+  if(!t) return;
+  var date = document.getElementById('qDate').value;
+  var idx = Math.round((parseDate(date) - parseDate(state.startDate)) / 86400000);
+  if(idx < 0 || idx >= state.days.length){
+    toast('乘车日不在行程范围内（行程自 ' + state.startDate + ' 起共 ' + state.days.length + ' 天）');
+    return;
+  }
+  state.days[idx].items.push({
+    kind: 'custom',
+    name: t.code + ' ' + t.from + '→' + t.to,
+    cost: t.priceYuan || 0,
+    note: t.start + ' 发 / ' + t.arrive + ' 到'
+      + (t.dayOffset > 0 ? '（+' + t.dayOffset + ' 天）' : '')
+      + (t.priceYuan ? '' : '，票价以 12306 为准')
+  });
+  renderAll();
+  toast(t.code + ' 已加入 D' + (idx + 1));
+}
+
+/* ---- 机票：南阳无直飞，均需经郑州；按参考信息 + 一键打开实时查询 ---- */
+var FLIGHTS = [
+  { from:'温州', to:'郑州', route:'温州龙湾 WNZ → 郑州新郑 CGO', dur:'约 2h15', freq:'每日 3—5 班', price:'约 ¥400—900',
+    note:'吉祥 HO2055 09:30—11:45 等多家航司执飞；落地后到郑州东，再高铁约 1h20 到南阳东' },
+  { from:'上饶', to:'郑州', route:'上饶三清山 SQD → 郑州新郑 CGO', dur:'约 1h40', freq:'每周数班', price:'约 ¥400—700',
+    note:'东海航空 DZ 16:45—18:25；班期较少，出行前务必确认当天有班' },
+  { from:'南昌', to:'郑州', route:'南昌昌北 KHN → 郑州新郑 CGO', dur:'约 1h45', freq:'每日 2—4 班', price:'约 ¥350—800',
+    note:'东航 MU9055、江西航空 RY8935 14:00—15:45；吉安可先高铁到南昌约 1 小时' },
+  { from:'杭州', to:'南阳', route:'杭州萧山 HGH → 南阳姜营 NNY', dur:'约 1h50', freq:'固定班期', price:'约 ¥400—800',
+    note:'南阳机场冬春航季通航杭州、上海、南京、南昌等 14 城；温州可先高铁到杭州再飞，免去郑州中转' },
+  { from:'郑州', to:'南阳', route:'郑州新郑 CGO → 南阳姜营 NNY', dur:'无直飞', freq:'—', price:'—',
+    note:'南阳机场通航城市不含郑州；改走 郑州东 → 南阳东 高铁约 1h20，或机场大巴约 2.5h' }
+];
+
+function openExt(url){
+  if(window.AndroidNet && window.AndroidNet.openExternal){
+    try{ window.AndroidNet.openExternal(url); return; }catch(e){}
+  }
+  window.open(url, '_blank');
+}
+
+function flightUrl(f){
+  var date = document.getElementById('qDate').value || dateStr(addDays(new Date(), 1));
+  return 'https://flight.qunar.com/site/oneway_list.htm?searchDepartureAirport='
+    + encodeURIComponent(f.from) + '&searchArrivalAirport=' + encodeURIComponent(f.to)
+    + '&searchDepartureTime=' + date;
+}
+
+function renderFlights(){
+  var box = document.getElementById('flightList');
+  if(!box) return;
+  var html = '';
+  FLIGHTS.forEach(function(f, i){
+    html += '<div class="flight">'
+      + '<div class="f1"><span class="froute">' + f.route + '</span></div>'
+      + '<div class="f1"><span class="fdur">' + f.dur + ' · ' + f.freq + '</span>'
+      + (f.price !== '—' ? '<span class="fprice">' + f.price + '</span>' : '')
+      + '</div>'
+      + '<div class="fmeta">' + f.note + '</div>'
+      + '<div class="fops"><button data-fly="' + i + '"' + (f.price === '—' ? ' disabled' : '') + '>'
+      + (f.price === '—' ? '无直飞' : '查实时机票') + '</button></div>'
+      + '</div>';
+  });
+  box.innerHTML = html;
+}
+
+function initTicket(){
+  /* 顶部环境提示：用于区分"浏览器打不开"与"App 联网失败" */
+  var envEl = document.getElementById('qEnv');
+  if(envEl){
+    var hasBridge = !!(window.AndroidNet && window.AndroidNet.get);
+    if(hasBridge){
+      updateEnvDiag();
+    }else{
+      envEl.className = 'q-env bad';
+      envEl.textContent = '浏览器环境 · 无法联网查票，请安装 App 后使用';
+    }
+  }
+
+  var box = document.getElementById('quickChips');
+  QUICK_ROUTES.forEach(function(r){
+    var b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = r[0] + '→' + r[1];
+    b.onclick = function(){
+      document.getElementById('qFrom').value = r[0];
+      document.getElementById('qTo').value = r[1];
+      queryTrains();
+    };
+    box.appendChild(b);
+  });
+  /* 行程出发日通常超出预售期，此时默认给一个可查的近期日期 */
+  var qd = document.getElementById('qDate');
+  var sd = parseDate(state.startDate);
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  qd.value = (sd > today && (sd - today) <= 13 * 86400000) ? state.startDate : dateStr(addDays(today, 1));
+
+  document.getElementById('btnQuery').onclick = queryTrains;
+  document.getElementById('qResults').addEventListener('click', function(e){
+    var t = e.target;
+    if(!t.getAttribute) return;
+    var pi = t.getAttribute('data-price');
+    var ai = t.getAttribute('data-add');
+    if(pi != null) queryPrice(parseInt(pi, 10));
+    else if(ai != null) addTrainToTrip(parseInt(ai, 10));
+  });
+
+  document.getElementById('trainFilter').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tf]');
+    if(!b) return;
+    trainFilter = b.getAttribute('data-tf');
+    var chips = this.querySelectorAll('.chip');
+    for(var i=0;i<chips.length;i++){
+      chips[i].className = 'chip' + (chips[i].getAttribute('data-tf') === trainFilter ? ' on' : '');
+    }
+    if(lastTrainRows && lastTrainMap){
+      renderTrains({ map:lastTrainMap, result:lastTrainRows }, trainDate);
+    }
+  });
+
+  document.getElementById('flightList').addEventListener('click', function(e){
+    var i = e.target.getAttribute ? e.target.getAttribute('data-fly') : null;
+    if(i == null) return;
+    var f = FLIGHTS[parseInt(i, 10)];
+    if(f) openExt(flightUrl(f));
+  });
+
+  renderFlights();
+}
+
+/* =========================================================
+   应用热更新：检查托管上的 version.json，有新版则下载覆盖本地页面
+   ========================================================= */
+var UPDATE_URL_KEY = 'hn_update_base_url';
+
+function verGt(a, b){
+  var pa = String(a).split('.'), pb = String(b).split('.');
+  for (var i = 0; i < Math.max(pa.length, pb.length); i++){
+    var x = parseInt(pa[i] || '0', 10), y = parseInt(pb[i] || '0', 10);
+    if (x !== y) return x > y;
+  }
+  return false;
+}
+
+function setUpdateStatus(msg, isErr){
+  var el = document.getElementById('updateStatus');
+  if (!el) return;
+  el.textContent = msg || '';
+  el.style.color = isErr ? '#A8461F' : '';
+}
+
+function checkUpdate(){
+  var input = document.getElementById('updateUrl');
+  var base = (input && input.value.trim()) || '';
+  if (!base){ setUpdateStatus('请先填写更新源地址', true); return; }
+  base = base.replace(/\/+$/, '');
+  try { localStorage.setItem(UPDATE_URL_KEY, base); } catch(e){}
+  if (!window.AndroidUpdate || !window.AndroidUpdate.downloadAndApply){
+    setUpdateStatus('当前是浏览器环境，热更新请在 App 内使用', true);
+    return;
+  }
+  setUpdateStatus('正在检查更新…');
+  netGet(base + '/version.json').then(function(body){
+    var info;
+    try { info = JSON.parse(body); } catch(e){ throw new Error('version.json 格式错误'); }
+    if (!info || !info.version) throw new Error('version.json 缺少 version 字段');
+    var latest = info.version, file = info.file || 'index.html';
+    if (!verGt(latest, APP_VER)){
+      setUpdateStatus('已是最新版（v' + APP_VER + '）');
+      return;
+    }
+    setUpdateStatus('发现新版本 v' + latest + '，正在下载…');
+    var done = false;
+    window.__updateResult = function(id, ok, msg){
+      if (done) return; done = true;
+      if (ok){
+        setUpdateStatus('已更新到 v' + latest + (info.note ? ' · ' + info.note : '') + '。点下方按钮立即生效。');
+        var btn = document.getElementById('btnCheckUpdate');
+        if (btn){
+          btn.textContent = '立即生效';
+          btn.onclick = function(){
+            btn.disabled = true;
+            setUpdateStatus('正在重新加载…');
+            window.AndroidUpdate.reload();
+          };
+        }
+      } else {
+        setUpdateStatus('更新失败：' + (msg || '未知错误') + '，请重试', true);
+      }
+    };
+    window.AndroidUpdate.downloadAndApply(base + '/' + file, 'dl');
+  }).catch(function(err){
+    setUpdateStatus('检查失败：' + (err && err.message ? err.message : err) + '，请检查地址或网络', true);
+  });
+}
+
+function initUpdate(){
+  var cv = document.getElementById('curVer');
+  if (cv) cv.textContent = APP_VER;
+  var input = document.getElementById('updateUrl');
+  if (input){
+    try { input.value = localStorage.getItem(UPDATE_URL_KEY) || ''; } catch(e){}
+    input.addEventListener('change', function(){
+      try { localStorage.setItem(UPDATE_URL_KEY, input.value.trim().replace(/\/+$/, '')); } catch(e){}
+    });
+  }
+  var btn = document.getElementById('btnCheckUpdate');
+  if (btn) btn.onclick = checkUpdate;
+}
+
+/* 首次进入：没有日程时给一天空档，便于直接上手（住 0 晚，避免"1 天 7 晚"的矛盾） */
+if(state.days.length === 0){
+  state.days.push({ city:'内乡', items:[] });
+  state.nights = 0;
+}
+
+initTicket();
+initUpdate();
+renderAll();
+
+/* =========================================================
+   顶栏折叠驱动：把滚动进度映射成 --hp（0→1）
+   直接跟随滚动位置（不做补间），并用 smoothstep 让首尾更柔
+   ========================================================= */
+(function(){
+  var dock = document.getElementById('dock');
+  if(!dock) return;
+  var head = dock.querySelector('header');
+  var fullH = 0, cur = -1, range = 1, lastH = -1;
+
+  function measure(){
+    head.style.height = 'auto';
+    head.style.setProperty('--hp', '0');
+    fullH = head.offsetHeight || 1;
+    range = Math.max(40, fullH * 0.92);
+    lastH = -1;
+  }
+  function paint(p){
+    /* 高度按整像素写入：亚像素会让顶部反复重绘 */
+    var h = Math.max(0, Math.round(fullH * (1 - p)));
+    if(h !== lastH){
+      lastH = h;
+      head.style.height = h + 'px';
+    }
+    head.style.setProperty('--hp', p.toFixed(3));
+  }
+  function commit(p){
+    if(Math.abs(p - cur) < 0.0009) return;
+    cur = p;
+    paint(cur);
+  }
+  function sync(){
+    var t = Math.min(1, Math.max(0, window.scrollY / range));
+    commit(t * t * (3 - 2 * t));   /* smoothstep：起步和收尾都留出缓冲 */
+  }
+
+  measure();
+  cur = -1;
+  sync();
+  if(cur < 0){ paint(0); cur = 0; }
+
+  window.addEventListener('scroll', sync, { passive:true });
+  window.addEventListener('resize', function(){
+    measure();
+    cur = -1;
+    sync();
+    if(cur < 0){ paint(0); cur = 0; }
+  });
+})();
+</script>
+</body>
+</html>
