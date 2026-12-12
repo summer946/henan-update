@@ -721,7 +721,8 @@ header .tagline{color:#857B6C}
       <h2>应用更新</h2>
       <div class="ref-note" style="margin-top:0">
         当前版本：<b id="curVer">—</b><br />
-        景点、界面、逻辑等小改动可在 App 内直接更新，无需重新安装。
+        景点、界面、逻辑等小改动可在 App 内直接更新，无需重新安装。<br />
+        <span style="color:var(--red)">v2.1.7 热更新演示已生效</span>
       </div>
       <div style="margin-top:10px">
         <div style="font-size:12px;color:var(--text-3);letter-spacing:.05em">更新源地址</div>
@@ -2318,7 +2319,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.6';
+var APP_VER = '2.1.7';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
