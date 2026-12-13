@@ -759,8 +759,7 @@ header .tagline{color:#857B6C}
       <h2>应用更新</h2>
       <div class="ref-note" style="margin-top:0">
         当前版本：<b id="curVer">—</b><br />
-        景点、界面、逻辑等小改动可在 App 内直接更新，无需重新安装。<br />
-        <span style="color:var(--red)">v2.1.7 热更新演示已生效</span>
+        景点、界面、逻辑等小改动可在 App 内直接更新，无需重新安装；下载完会自动重启生效。
       </div>
       <div style="margin-top:10px">
         <div style="font-size:12px;color:var(--text-3);letter-spacing:.05em">更新源地址</div>
@@ -2511,7 +2510,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.11';
+var APP_VER = '2.1.12';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -3068,16 +3067,13 @@ function checkUpdate(){
       if (done) return; done = true;
       if (ok){
         try { localStorage.setItem(JUST_UPDATED_KEY, latest); } catch(e){}
-        setUpdateStatus('已更新到 v' + latest + (info.note ? ' · ' + info.note : '') + '。点下方按钮立即生效。');
+        setUpdateStatus('已下载 v' + latest + '，正在自动重启…');
         var btn = document.getElementById('btnCheckUpdate');
-        if (btn){
-          btn.textContent = '立即生效';
-          btn.onclick = function(){
-            btn.disabled = true;
-            setUpdateStatus('正在重新加载…');
-            window.AndroidUpdate.reload();
-          };
-        }
+        if (btn){ btn.disabled = true; btn.textContent = '更新中…'; }
+        setTimeout(function(){
+          try { window.AndroidUpdate.reload(); }
+          catch(e){ setUpdateStatus('已下载 v' + latest + '，请手动重启 App 生效', true); }
+        }, 900);
       } else {
         setUpdateStatus('更新失败：' + (msg || '未知错误') + '，请重试', true);
       }
