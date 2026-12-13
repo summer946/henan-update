@@ -132,8 +132,8 @@ input[type="date"],input[type="number"],input[type="text"],select{width:100%;pad
 .ws-row.tip .ws-name{color:var(--ink-3);font-size:12px}
 .ws-foot{font-size:10.5px;color:var(--ink-3);padding:9px 12px 11px;background:#FCF8EF;line-height:1.7}
 /* ---- 景点库顶部：当前规划日指示 ---- */
-.plan-day-bar{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:10px; border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,#FDF3DC,#FDF8EC)}
-.plan-day-bar .pstep{flex:0 0 36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--red);font-size:18px;font-weight:600;line-height:1}
+.plan-day-bar{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:10px; border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,#FDF3DC,#FDF8EC); position:relative;z-index:5}
+.plan-day-bar .pstep{flex:0 0 44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--red);font-size:20px;font-weight:600;line-height:1; touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0)}
 .plan-day-bar .pinfo{flex:1;min-width:0;text-align:center}
 .plan-day-bar .pinfo b{font-size:15px;color:var(--red)}
 .plan-day-bar .pinfo span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:1px}
@@ -185,6 +185,8 @@ header .auto{font-size:11px;padding:4px 10px;border-color:rgba(239,223,192,.45);
 main{padding:var(--sp4) var(--sp3) calc(84px + var(--safe-b))}
 .page.on{animation:pageIn var(--t-base) var(--ease)}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 移动端禁用页面入场动画：避免 WebView 合成层导致顶部按钮命中错位 */
+@media (max-width:600px){.page.on{animation:none !important}}
 /* ---------- 卡片 ---------- */ .card{padding:var(--sp4);margin-bottom:var(--sp4); border-radius:var(--r-lg);border:1px solid var(--border-soft); background:linear-gradient(180deg,#FFFEFB,var(--surface)); box-shadow:var(--sh-1);}
 .card h2 .hint{font-family:var(--font-sans);font-size:11.5px;letter-spacing:0;font-weight:400;color:var(--text-3)}
 /* ---------- 表单 ---------- */ .field{margin-bottom:var(--sp3)}
@@ -494,6 +496,7 @@ header .tagline{color:#857B6C}
 
     <div class="plan-actions">
       <button class="btn-ghost" id="btnExport">导出文本</button>
+      <button class="btn-ghost" id="btnResetDays">重置天数</button>
       <button class="btn-main" id="btnAddDay">加一天</button>
     </div>
 
@@ -1740,9 +1743,20 @@ function renderPlanDayBar(){
   }
   var i = state.activeDay;
   bar.innerHTML = '';
+  /* 同时绑定 click 和 pointerdown，兼容部分 WebView 只响应触摸事件；共享 last 去重防止跳两天 */
+  function makeStep(delta){
+    var last = 0;
+    return function(){
+      var now = Date.now();
+      if(now - last < 400) return;
+      last = now;
+      setActiveDay(state.activeDay + delta);
+    };
+  }
   var prev = document.createElement('button');
   prev.type = 'button'; prev.className = 'pstep'; prev.textContent = '‹';
-  prev.onclick = function(){ setActiveDay(state.activeDay - 1); };
+  var prevFire = makeStep(-1);
+  prev.onclick = prevFire; prev.onpointerdown = prevFire;
   bar.appendChild(prev);
   var info = document.createElement('div');
   info.className = 'pinfo';
@@ -1750,7 +1764,8 @@ function renderPlanDayBar(){
   bar.appendChild(info);
   var next = document.createElement('button');
   next.type = 'button'; next.className = 'pstep'; next.textContent = '›';
-  next.onclick = function(){ setActiveDay(state.activeDay + 1); };
+  var nextFire = makeStep(1);
+  next.onclick = nextFire; next.onpointerdown = nextFire;
   bar.appendChild(next);
 }
 
@@ -2479,12 +2494,23 @@ document.getElementById('loadTemplate').onclick = function(){
   loadTemplate();
 };
 
-document.getElementById('clearAll').onclick = function(){
-  if(!confirm('清空所有行程？')) return;
+/* 重置行程：天数回到 1 天，清空所有安排，保留出发地/日期/人数等设置 */
+function resetTrip(){
   state.days = [{ city:'内乡', items:[] }];
   state.nights = 0;
   state.activeDay = 0;
   renderAll();
+}
+
+document.getElementById('clearAll').onclick = function(){
+  if(!confirm('清空所有行程？')) return;
+  resetTrip();
+};
+
+document.getElementById('btnResetDays').onclick = function(){
+  if(!confirm('重置为 1 天并清空所有安排？')) return;
+  resetTrip();
+  toast('已重置为 1 天');
 };
 
 document.getElementById('btnExport').onclick = openExport;
@@ -2648,7 +2674,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.15';
+var APP_VER = '2.1.16';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
