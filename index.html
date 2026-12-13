@@ -1739,10 +1739,19 @@ function renderPlanDayBar(){
     return;
   }
   var i = state.activeDay;
-  bar.innerHTML =
-    '<button type="button" class="pstep" data-pday="-1">‹</button>'
-    + '<div class="pinfo"><b>D' + (i+1) + '</b><span>' + dayLabel(i) + ' · 点加入即归到这天</span></div>'
-    + '<button type="button" class="pstep" data-pday="1">›</button>';
+  bar.innerHTML = '';
+  var prev = document.createElement('button');
+  prev.type = 'button'; prev.className = 'pstep'; prev.textContent = '‹';
+  prev.onclick = function(){ setActiveDay(state.activeDay - 1); };
+  bar.appendChild(prev);
+  var info = document.createElement('div');
+  info.className = 'pinfo';
+  info.innerHTML = '<b>D' + (i+1) + '</b><span>' + dayLabel(i) + ' · 点加入即归到这天</span>';
+  bar.appendChild(info);
+  var next = document.createElement('button');
+  next.type = 'button'; next.className = 'pstep'; next.textContent = '›';
+  next.onclick = function(){ setActiveDay(state.activeDay + 1); };
+  bar.appendChild(next);
 }
 
 function renderSpots(){
@@ -2639,7 +2648,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.14';
+var APP_VER = '2.1.15';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
