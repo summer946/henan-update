@@ -111,6 +111,26 @@ input[type="date"],input[type="number"],input[type="text"],select{width:100%;pad
 .spot .add{font-size:11.5px;color:var(--red);border:1px solid var(--line);border-radius:8px; padding:5px 9px;background:#FDF8EC;white-space:nowrap}
 .city-title{font-size:12px;color:var(--red);font-weight:600;margin:14px 0 8px; display:flex;align-items:center;gap:8px}
 .city-title::after{content:"";flex:1;height:1px;background:var(--line)}
+/* ---------- 景点库 · 万岁山演出时间表专区 ---------- */
+.ws-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:18px;overflow:hidden;box-shadow:0 3px 10px rgba(96,42,20,.05)}
+.ws-top{background:radial-gradient(120% 120% at 92% -20%,rgba(242,208,138,.34),transparent 58%),linear-gradient(135deg,#A52631,#6E1218);color:#FFF6E6;padding:13px 14px 12px;border-bottom:1px solid rgba(242,208,138,.3)}
+.ws-title{font-size:15.5px;font-weight:700;letter-spacing:.08em}
+.ws-sub{font-size:11px;opacity:.88;margin-top:3px;letter-spacing:.02em}
+.ws-scene{display:flex;gap:9px;padding:11px 12px;border-bottom:1px dashed #EDE3CF;align-items:stretch}
+.ws-flag{flex:0 0 28px;display:flex;align-items:center;justify-content:center; border-radius:5px;font-size:11.5px;font-weight:700;letter-spacing:.14em; writing-mode:vertical-rl;text-orientation:upright;line-height:1.2}
+.ws-am .ws-flag{background:#FDF2DA;color:#8A5A12;border:1px solid #EFDCB2}
+.ws-pm .ws-flag{background:#EBF5EE;color:#1F6B33;border:1px solid #CBE3D3}
+.ws-ev .ws-flag{background:#EAF1FA;color:#25507A;border:1px solid #CBDBEE}
+.ws-list{flex:1;min-width:0}
+.ws-row{display:flex;align-items:baseline;gap:7px;padding:4.5px 0;font-size:12.5px;border-bottom:1px solid #F7F1E4}
+.ws-row:last-child{border-bottom:none}
+.ws-time{flex:0 0 42px;font-size:12px;font-weight:700;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.ws-name{flex:1;min-width:0;line-height:1.5}
+.ws-loc{flex:0 0 auto;font-size:10.5px;color:var(--ink-3);white-space:nowrap}
+.ws-row.must .ws-name{color:#A52631;font-weight:600}
+.ws-heart{font-style:normal;font-size:9.5px;color:#fff;background:#C0392B;border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:1px;letter-spacing:.06em}
+.ws-row.tip .ws-name{color:var(--ink-3);font-size:12px}
+.ws-foot{font-size:10.5px;color:var(--ink-3);padding:9px 12px 11px;background:#FCF8EF;line-height:1.7}
 /* ---------- 参考 ---------- */ .ref-block{margin-bottom:16px}
 .ref-block h3{font-size:13.5px;margin:0 0 8px;color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:11.5px}
@@ -544,6 +564,10 @@ header .tagline{color:#857B6C}
       <div class="chips" id="spotFilter"></div>
     </div>
     <div id="spotList"></div>
+
+    <!-- 万岁山武侠城 · 演出时间表（景点库下方独立专区） -->
+    <div class="ws-card" id="wansuiSchedule"></div>
+
     <p class="ref-note" style="padding:0 4px">
       票价为门市参考价；60 岁以上、1.4 米以下是否免票以景区公告为准，费用页已按常见政策估算。
     </p>
@@ -954,7 +978,7 @@ var SPOTS = [
     time:'10:00—17:30', tag:'主题乐园 · 亲子', note:'新密，亲子顶流；儿童/长者票约 ¥198，需提前线上购票，入口不售票' },
 
   { id:'wansui', name:'万岁山武侠城', city:'开封', price:60, seniorFree:false, childFree:false, dur:180,
-    time:'08:00—22:00', tag:'武侠 · 夜游', note:'《大宋·东京梦华》在清明上河园，这里是武侠实景演出' },
+    time:'08:00—22:00', tag:'武侠 · 夜游 · 必看', note:'演出很密，本页下方「演出时间表」专区已按上午 / 下午 / 晚间排好' },
   { id:'tieta', name:'铁塔公园', city:'开封', price:40, seniorFree:true, childFree:true, dur:60,
     time:'08:00—18:00', tag:'古建', note:'宋代琉璃塔，"天下第一塔"' },
   { id:'baogong', name:'包公祠', city:'开封', price:35, seniorFree:true, childFree:true, dur:60,
@@ -1596,6 +1620,68 @@ function renderSpots(){
       box.appendChild(el);
     });
   });
+}
+
+/* =========================================================
+   万岁山武侠城 · 演出时间表（景点库下方独立专区）
+   数据按场次分组；must=必看场次，tip=休息/提醒行
+   ========================================================= */
+var WANSUI_SHOWS = [
+  { scene:'上午', cls:'am', items:[
+    { t:'08:00', n:'入园西门进入（早上人少）' },
+    { t:'09:20', n:'宝芝林舞狮会', loc:'影视街中院' },
+    { t:'09:40', n:'狮王争霸', loc:'影视街中院' },
+    { t:'10:20', n:'土囤抢粮', loc:'影视街南院' },
+    { t:'11:00', n:'城北枪声', must:true },
+    { t:'11:50', n:'四大名捕', loc:'大宋武馆' },
+    { t:'12:30', n:'二娘的秀', loc:'水浒酒坛' },
+    { t:'', n:'天热必休息：东区「万岁山酒吧」歇脚', tip:true }
+  ]},
+  { scene:'下午', cls:'pm', items:[
+    { t:'14:40', n:'可爱巡游', loc:'水晶广场' },
+    { t:'15:00', n:'财神跳舞', loc:'仙侠广场' },
+    { t:'15:35', n:'飞飞中文秀', loc:'东区银丝古建' },
+    { t:'15:50', n:'仙侠广场龙王及众仙巡游', must:true },
+    { t:'16:30', n:'民族篝火舞', loc:'仙侠广场' },
+    { t:'16:30', n:'王婆说媒' }
+  ]},
+  { scene:'晚间', cls:'ev', items:[
+    { t:'17:00', n:'三打祝家庄', loc:'城寨沙场', must:true },
+    { t:'17:30', n:'废土巡游' },
+    { t:'17:50', n:'水上飞人', loc:'桃花岛' },
+    { t:'18:15', n:'七星北斗之神女飞天', loc:'魔力广场', must:true },
+    { t:'19:00', n:'花语走秀', loc:'T 台剧场' },
+    { t:'19:20', n:'老顽童 DJ 秀', loc:'江湖音乐广场' },
+    { t:'20:00', n:'领取 20:30 孔明灯放飞', loc:'魔力广场', must:true },
+    { t:'21:20', n:'观看打铁花', loc:'城寨沙场', must:true }
+  ]}
+];
+
+function renderWansuiSchedule(){
+  var box = document.getElementById('wansuiSchedule');
+  if(!box) return;
+  var total = 0;
+  var html = '<div class="ws-top">'
+    + '<div class="ws-title">万岁山武侠城 · 演出时间表</div>'
+    + '<div class="ws-sub">开封 · 必看场次已标红，按场次安排路线</div>'
+    + '</div>';
+  WANSUI_SHOWS.forEach(function(sc){
+    html += '<div class="ws-scene ws-' + sc.cls + '">'
+      + '<div class="ws-flag">' + sc.scene + '</div>'
+      + '<div class="ws-list">';
+    sc.items.forEach(function(it){
+      if(!it.tip) total++;
+      html += '<div class="ws-row' + (it.must ? ' must' : '') + (it.tip ? ' tip' : '') + '">'
+        + '<span class="ws-time">' + (it.t || '休息') + '</span>'
+        + '<span class="ws-name">' + (it.must ? '<i class="ws-heart">必看</i>' : '') + it.n + '</span>'
+        + (it.loc ? '<span class="ws-loc">' + it.loc + '</span>' : '')
+        + '</div>';
+    });
+    html += '</div></div>';
+  });
+  html += '<div class="ws-foot">共 ' + total + ' 场演出 · 时间与场地以景区当日公告为准，'
+    + '演出开始前可先占座；赶不上必看场次时优先保「三打祝家庄」和「打铁花」。</div>';
+  box.innerHTML = html;
 }
 
 /* =========================================================
@@ -2319,7 +2405,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.8';
+var APP_VER = '2.1.9';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -2919,6 +3005,7 @@ if(state.days.length === 0){
 
 initTicket();
 initUpdate();
+renderWansuiSchedule();
 renderAll();
 
 /* =========================================================
