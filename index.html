@@ -131,6 +131,17 @@ input[type="date"],input[type="number"],input[type="text"],select{width:100%;pad
 .ws-heart{font-style:normal;font-size:9.5px;color:#fff;background:#C0392B;border-radius:3px;padding:0 4px;margin-right:4px;vertical-align:1px;letter-spacing:.06em}
 .ws-row.tip .ws-name{color:var(--ink-3);font-size:12px}
 .ws-foot{font-size:10.5px;color:var(--ink-3);padding:9px 12px 11px;background:#FCF8EF;line-height:1.7}
+/* ---- 景点库顶部：当前规划日指示 ---- */
+.plan-day-bar{display:flex;align-items:center;gap:8px;padding:9px 10px;margin-bottom:10px; border:1px solid var(--line);border-radius:12px;background:linear-gradient(90deg,#FDF3DC,#FDF8EC)}
+.plan-day-bar .pstep{flex:0 0 36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--red);font-size:18px;font-weight:600;line-height:1}
+.plan-day-bar .pinfo{flex:1;min-width:0;text-align:center}
+.plan-day-bar .pinfo b{font-size:15px;color:var(--red)}
+.plan-day-bar .pinfo span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:1px}
+.plan-day-bar .ptip{font-size:11px;color:var(--ink-3);padding:3px 4px}
+/* ---- 行程页：当前规划日标记 ---- */
+.day-head .plan-tag{font-size:10px;color:#B07D20;background:rgba(224,169,74,.16);border:1px solid rgba(224,169,74,.45);border-radius:5px;padding:1px 6px;letter-spacing:.04em}
+/* ---- 已加入景点：按钮置灰 ---- */
+.spot .add.added{color:var(--ink-3);background:#F0EADB;border-color:var(--line);opacity:.82}
 /* ---------- 参考 ---------- */ .ref-block{margin-bottom:16px}
 .ref-block h3{font-size:13.5px;margin:0 0 8px;color:var(--red)}
 table{border-collapse:collapse;width:100%;font-size:11.5px}
@@ -500,11 +511,11 @@ header .tagline{color:#857B6C}
           <input type="date" id="startDate" />
         </div>
         <div>
-          <label>住几晚</label>
+          <label>玩几天</label>
           <div class="stepper">
-            <button data-nights="-1">−</button>
-            <span id="nightsVal">7</span>
-            <button data-nights="1">+</button>
+            <button data-days="-1">−</button>
+            <span id="daysVal">8</span>
+            <button data-days="1">+</button>
           </div>
         </div>
       </div>
@@ -556,6 +567,9 @@ header .tagline{color:#857B6C}
 
   <!-- ============ 景点库 ============ -->
   <section class="page" id="page-spots">
+    <!-- 当前规划日指示（加景点即归到这天） -->
+    <div class="plan-day-bar" id="planDayBar"></div>
+
     <!-- 二级分类：万岁山 / 其他景区 -->
     <div class="seg" id="spotSeg">
       <button type="button" data-seg="wansui" class="on">万岁山</button>
@@ -1205,11 +1219,34 @@ function defaultState(){
     foodPrice:90,
     planId:'ruian-k305',
     roundTrip:true,
+    activeDay:0,
     days:[]
   };
 }
 
 var state = loadState() || defaultState();
+
+/* activeDay 夹紧到有效范围（days 可能被天数调整截断） */
+function clampActiveDay(){
+  if(state.activeDay == null || isNaN(state.activeDay)) state.activeDay = 0;
+  if(state.activeDay < 0) state.activeDay = 0;
+  if(state.days.length && state.activeDay >= state.days.length) state.activeDay = state.days.length - 1;
+}
+clampActiveDay();
+
+function setActiveDay(idx){
+  if(idx < 0) idx = 0;
+  if(state.days.length && idx >= state.days.length) idx = state.days.length - 1;
+  state.activeDay = idx;
+  save();
+  renderAll();
+}
+
+/* 某景点已加入第几天（只返回第一个，防重后理论上只有一个） */
+function spotJoinedDay(spotId){
+  var arr = spotDayIndexes(spotId);
+  return arr.length ? arr[0] : -1;
+}
 
 function loadState(){
   try{
@@ -1306,7 +1343,7 @@ function renderSetup(){
   });
 
   document.getElementById('startDate').value = state.startDate;
-  document.getElementById('nightsVal').textContent = state.nights;
+  document.getElementById('daysVal').textContent = state.days.length;
   document.getElementById('tAdult').textContent = state.travelers.adult;
   document.getElementById('tChild').textContent = state.travelers.child;
   document.getElementById('tSenior').textContent = state.travelers.senior;
@@ -1360,9 +1397,26 @@ function renderDays(){
 
     var head = document.createElement('div');
     head.className = 'day-head';
-    head.innerHTML =
-      '<span class="day-no">D' + (i+1) + '</span>'
-      + '<span class="day-date">' + dayLabel(i) + '</span>';
+    var isPlan = (i === state.activeDay);
+    var noSpan = document.createElement('span');
+    noSpan.className = 'day-no' + (isPlan ? ' is-plan' : '');
+    noSpan.textContent = 'D' + (i+1);
+    noSpan.style.cursor = 'pointer';
+    noSpan.title = '设为当前规划日';
+    noSpan.onclick = (function(idx){ return function(){ setActiveDay(idx); }; })(i);
+    head.appendChild(noSpan);
+
+    var dateSpan = document.createElement('span');
+    dateSpan.className = 'day-date';
+    dateSpan.textContent = dayLabel(i);
+    head.appendChild(dateSpan);
+
+    if(isPlan){
+      var planTag = document.createElement('span');
+      planTag.className = 'plan-tag';
+      planTag.textContent = '当前规划';
+      head.appendChild(planTag);
+    }
     var sel = document.createElement('select');
     CITIES.forEach(function(c){
       var o = document.createElement('option');
@@ -1636,11 +1690,59 @@ function buildSpotEl(s){
     + '<div class="p">' + pTxt + (s.price > 0 ? '<small>/人</small>' : '') + '</div>';
   el.querySelector('.nav').onclick = function(){ navToSpot(s); };
   var btn = document.createElement('button');
-  btn.className = 'add';
-  btn.textContent = '加入';
-  btn.onclick = function(){ openDayPicker(s.id); };
+  var jd = spotJoinedDay(s.id);
+  if(jd >= 0){
+    /* 已加入：防重，置灰并提示所在天 */
+    btn.className = 'add added';
+    btn.textContent = '在 D' + (jd+1);
+    btn.disabled = true;
+    btn.title = '该景点已安排在 D' + (jd+1) + '，要调整请去行程页';
+  } else {
+    btn.className = 'add';
+    btn.textContent = '加入';
+    btn.onclick = function(){ addSpotToActiveDay(s.id); };
+  }
   el.appendChild(btn);
   return el;
+}
+
+/* 景点库点「加入」：直接归到当前规划日 activeDay，已加入则防重提示 */
+function addSpotToActiveDay(spotId){
+  var s = findSpot(spotId);
+  if(!s) return;
+  var jd = spotJoinedDay(spotId);
+  if(jd >= 0){
+    toast(s.name + ' 已安排在 D' + (jd+1) + '，去行程页调整');
+    return;
+  }
+  clampActiveDay();
+  if(!state.days.length){
+    toast('先在「行程」页设置玩几天');
+    return;
+  }
+  var d = state.days[state.activeDay];
+  d.items.push({ kind:'spot', spotId:spotId });
+  if(!d.city) d.city = s.city;
+  save();
+  renderAll();
+  toast(s.name + ' 已加入 D' + (state.activeDay+1));
+}
+
+/* 景点库顶部：当前规划日指示条 */
+function renderPlanDayBar(){
+  var bar = document.getElementById('planDayBar');
+  if(!bar) return;
+  clampActiveDay();
+  var n = state.days.length;
+  if(!n){
+    bar.innerHTML = '<span class="ptip">先在「行程」页设置玩几天，再来挑景点</span>';
+    return;
+  }
+  var i = state.activeDay;
+  bar.innerHTML =
+    '<button type="button" class="pstep" data-pday="-1">‹</button>'
+    + '<div class="pinfo"><b>D' + (i+1) + '</b><span>' + dayLabel(i) + ' · 点加入即归到这天</span></div>'
+    + '<button type="button" class="pstep" data-pday="1">›</button>';
 }
 
 function renderSpots(){
@@ -1840,6 +1942,7 @@ function renderSheetContent(){
       return (a.city === city ? -1 : 0) - (b.city === city ? -1 : 0);
     });
     ordered.forEach(function(s){
+      if(spotJoinedDay(s.id) >= 0) return;   /* 已加入其他天，不再重复列出 */
       var b = document.createElement('button');
       b.className = 'pick';
       var pTxt = s.price === 0 ? '免费' : money(s.price);
@@ -2272,10 +2375,12 @@ function findLeg(id){
 }
 
 function renderAll(){
+  clampActiveDay();
   renderSetup();
   renderPlans();
   renderSummary();
   renderDays();
+  renderPlanDayBar();
   renderCost();
   renderSpots();
   renderWansuiSpotCard();
@@ -2299,16 +2404,24 @@ document.addEventListener('click', function(e){
     return;
   }
 
-  if(target.closest('[data-nights]')){
-    var d = parseInt(target.closest('[data-nights]').getAttribute('data-nights'), 10);
-    state.nights = Math.min(20, Math.max(0, state.nights + d));
-    while(state.days.length < state.nights + 1){
+  if(target.closest('[data-days]')){
+    var dd = parseInt(target.closest('[data-days]').getAttribute('data-days'), 10);
+    var nd = Math.min(20, Math.max(1, state.days.length + dd));
+    while(state.days.length < nd){
       state.days.push({ city: state.days.length ? state.days[state.days.length-1].city : '内乡', items:[] });
     }
-    while(state.days.length > state.nights + 1 && state.days.length > 1){
+    while(state.days.length > nd){
       state.days.pop();
     }
+    state.nights = state.days.length - 1;
+    clampActiveDay();
     renderAll();
+    return;
+  }
+
+  if(target.closest('[data-pday]')){
+    var stp = parseInt(target.closest('[data-pday]').getAttribute('data-pday'), 10);
+    setActiveDay(state.activeDay + stp);
     return;
   }
 
@@ -2359,8 +2472,9 @@ document.getElementById('loadTemplate').onclick = function(){
 
 document.getElementById('clearAll').onclick = function(){
   if(!confirm('清空所有行程？')) return;
-  state.days = [];
-  state.nights = 1;
+  state.days = [{ city:'内乡', items:[] }];
+  state.nights = 0;
+  state.activeDay = 0;
   renderAll();
 };
 
@@ -2525,7 +2639,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.13';
+var APP_VER = '2.1.14';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
