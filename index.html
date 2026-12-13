@@ -112,7 +112,7 @@ input[type="date"],input[type="number"],input[type="text"],select{width:100%;pad
 .city-title{font-size:12px;color:var(--red);font-weight:600;margin:14px 0 8px; display:flex;align-items:center;gap:8px}
 .city-title::after{content:"";flex:1;height:1px;background:var(--line)}
 /* ---------- 景点库 · 万岁山演出时间表专区 ---------- */
-.ws-card{background:#fff;border:1px solid var(--line);border-radius:14px;margin-top:18px;overflow:hidden;box-shadow:0 3px 10px rgba(96,42,20,.05)}
+.ws-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 3px 10px rgba(96,42,20,.05)}
 .ws-top{background:radial-gradient(120% 120% at 92% -20%,rgba(242,208,138,.34),transparent 58%),linear-gradient(135deg,#A52631,#6E1218);color:#FFF6E6;padding:13px 14px 12px;border-bottom:1px solid rgba(242,208,138,.3)}
 .ws-title{font-size:15.5px;font-weight:700;letter-spacing:.08em}
 .ws-sub{font-size:11px;opacity:.88;margin-top:3px;letter-spacing:.02em}
@@ -556,21 +556,35 @@ header .tagline{color:#857B6C}
 
   <!-- ============ 景点库 ============ -->
   <section class="page" id="page-spots">
-    <div class="card" style="padding:11px 12px">
-      <div class="spot-search">
-        <input type="search" id="spotSearch" placeholder="搜索景点 / 城市 / 标签" autocomplete="off" />
-        <button class="clear" id="spotSearchClear" style="display:none">清除</button>
-      </div>
-      <div class="chips" id="spotFilter"></div>
+    <!-- 二级分类：万岁山 / 其他景区 -->
+    <div class="seg" id="spotSeg">
+      <button type="button" data-seg="wansui" class="on">万岁山</button>
+      <button type="button" data-seg="other">其他景区</button>
     </div>
-    <div id="spotList"></div>
 
-    <!-- 万岁山武侠城 · 演出时间表（景点库下方独立专区） -->
-    <div class="ws-card" id="wansuiSchedule"></div>
+    <!-- 万岁山：演出时间表 + 景点卡 -->
+    <div id="paneWansui">
+      <div class="ws-card" id="wansuiSchedule"></div>
+      <div id="wansuiSpotCard" style="margin-top:12px"></div>
+      <p class="ref-note" style="padding:2px 4px 0">
+        演出时间与场地以景区当日公告为准；门票、开放时间见上方景点卡。
+      </p>
+    </div>
 
-    <p class="ref-note" style="padding:0 4px">
-      票价为门市参考价；60 岁以上、1.4 米以下是否免票以景区公告为准，费用页已按常见政策估算。
-    </p>
+    <!-- 其他景区：搜索 + 城市筛选 + 景点列表 -->
+    <div id="paneOther" style="display:none">
+      <div class="card" style="padding:11px 12px">
+        <div class="spot-search">
+          <input type="search" id="spotSearch" placeholder="搜索景点 / 城市 / 标签" autocomplete="off" />
+          <button class="clear" id="spotSearchClear" style="display:none">清除</button>
+        </div>
+        <div class="chips" id="spotFilter"></div>
+      </div>
+      <div id="spotList"></div>
+      <p class="ref-note" style="padding:0 4px">
+        票价为门市参考价；60 岁以上、1.4 米以下是否免票以景区公告为准，费用页已按常见政策估算。
+      </p>
+    </div>
   </section>
 
   <!-- ============ 查票 ============ -->
@@ -1555,12 +1569,39 @@ function renderSpotFilter(){
   }
 }
 
+/* 单个景点卡（景点列表与万岁山专区共用） */
+function buildSpotEl(s){
+  var el = document.createElement('div');
+  el.className = 'spot';
+  var pTxt = s.price === 0 ? '免费' : money(s.price);
+  var joined = spotDayIndexes(s.id);
+  var joinedTxt = joined.length
+    ? '<span class="joined">已加入 D' + joined.map(function(n){ return n + 1; }).join('、D') + '</span>'
+    : '';
+  el.innerHTML =
+    '<div class="info">'
+    + '<div class="nm">' + s.name + joinedTxt + '</div>'
+    + '<div class="meta"><span class="tag">' + s.tag + '</span>' + s.time
+    +   '<button class="nav" type="button">导航</button>'
+    + '</div>'
+    + '</div>'
+    + '<div class="p">' + pTxt + (s.price > 0 ? '<small>/人</small>' : '') + '</div>';
+  el.querySelector('.nav').onclick = function(){ navToSpot(s); };
+  var btn = document.createElement('button');
+  btn.className = 'add';
+  btn.textContent = '加入';
+  btn.onclick = function(){ openDayPicker(s.id); };
+  el.appendChild(btn);
+  return el;
+}
+
 function renderSpots(){
   renderSpotFilter();
   var box = document.getElementById('spotList');
   box.innerHTML = '';
   var q = spotQuery.trim().toLowerCase();
   var list = SPOTS.filter(function(s){
+    if(s.id === 'wansui') return false;   /* 万岁山归入独立二级分类 */
     if(spotFilter !== '全部' && s.city !== spotFilter) return false;
     if(q){
       var hay = s.name + ' ' + s.tag + ' ' + s.city + ' ' + (s.note || '');
@@ -1596,34 +1637,13 @@ function renderSpots(){
     box.appendChild(h);
 
     groups[city].forEach(function(s){
-      var el = document.createElement('div');
-      el.className = 'spot';
-      var pTxt = s.price === 0 ? '免费' : money(s.price);
-      var joined = spotDayIndexes(s.id);
-      var joinedTxt = joined.length
-        ? '<span class="joined">已加入 D' + joined.map(function(n){ return n + 1; }).join('、D') + '</span>'
-        : '';
-      el.innerHTML =
-        '<div class="info">'
-        + '<div class="nm">' + s.name + joinedTxt + '</div>'
-        + '<div class="meta"><span class="tag">' + s.tag + '</span>' + s.time
-        +   '<button class="nav" type="button">导航</button>'
-        + '</div>'
-        + '</div>'
-        + '<div class="p">' + pTxt + (s.price > 0 ? '<small>/人</small>' : '') + '</div>';
-      el.querySelector('.nav').onclick = function(){ navToSpot(s); };
-      var btn = document.createElement('button');
-      btn.className = 'add';
-      btn.textContent = '加入';
-      btn.onclick = function(){ openDayPicker(s.id); };
-      el.appendChild(btn);
-      box.appendChild(el);
+      box.appendChild(buildSpotEl(s));
     });
   });
 }
 
 /* =========================================================
-   万岁山武侠城 · 演出时间表（景点库下方独立专区）
+   万岁山武侠城 · 演出时间表（景点库 · 万岁山二级分类）
    数据按场次分组；must=必看场次，tip=休息/提醒行
    ========================================================= */
 var WANSUI_SHOWS = [
@@ -1682,6 +1702,42 @@ function renderWansuiSchedule(){
   html += '<div class="ws-foot">共 ' + total + ' 场演出 · 时间与场地以景区当日公告为准，'
     + '演出开始前可先占座；赶不上必看场次时优先保「三打祝家庄」和「打铁花」。</div>';
   box.innerHTML = html;
+}
+
+/* 万岁山景点卡（含票价、导航、加入行程） */
+function renderWansuiSpotCard(){
+  var box = document.getElementById('wansuiSpotCard');
+  if(!box) return;
+  box.innerHTML = '';
+  for(var i=0;i<SPOTS.length;i++){
+    if(SPOTS[i].id === 'wansui'){ box.appendChild(buildSpotEl(SPOTS[i])); return; }
+  }
+}
+
+/* 景点库二级分类切换：万岁山 / 其他景区 */
+var spotSeg = 'wansui';
+function setSpotSeg(v){
+  spotSeg = v;
+  var seg = document.getElementById('spotSeg');
+  if(seg){
+    for(var i=0;i<seg.children.length;i++){
+      seg.children[i].classList.toggle('on', seg.children[i].getAttribute('data-seg') === v);
+    }
+  }
+  var pw = document.getElementById('paneWansui');
+  var po = document.getElementById('paneOther');
+  if(pw) pw.style.display = v === 'wansui' ? '' : 'none';
+  if(po) po.style.display = v === 'other' ? '' : 'none';
+}
+
+function initSpotSeg(){
+  var seg = document.getElementById('spotSeg');
+  if(!seg) return;
+  seg.onclick = function(e){
+    var b = e.target.closest('button');
+    if(b && b.getAttribute('data-seg')) setSpotSeg(b.getAttribute('data-seg'));
+  };
+  setSpotSeg(spotSeg);
 }
 
 /* =========================================================
@@ -2159,6 +2215,7 @@ function renderAll(){
   renderDays();
   renderCost();
   renderSpots();
+  renderWansuiSpotCard();
   save();
 }
 
@@ -2405,7 +2462,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.9';
+var APP_VER = '2.1.10';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -3005,6 +3062,7 @@ if(state.days.length === 0){
 
 initTicket();
 initUpdate();
+initSpotSeg();
 renderWansuiSchedule();
 renderAll();
 
