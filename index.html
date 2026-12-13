@@ -992,7 +992,7 @@ var SPOTS = [
     time:'10:00—17:30', tag:'主题乐园 · 亲子', note:'新密，亲子顶流；儿童/长者票约 ¥198，需提前线上购票，入口不售票' },
 
   { id:'wansui', name:'万岁山武侠城', city:'开封', price:60, seniorFree:false, childFree:false, dur:180,
-    time:'08:00—22:00', tag:'武侠 · 夜游 · 必看', note:'演出很密，本页下方「演出时间表」专区已按上午 / 下午 / 晚间排好' },
+    time:'08:00—22:00', tag:'武侠 · 夜游 · 必看', note:'演出很密，切到「景点库 › 万岁山」分类，演出时间表已按上午 / 下午 / 晚间排好' },
   { id:'tieta', name:'铁塔公园', city:'开封', price:40, seniorFree:true, childFree:true, dur:60,
     time:'08:00—18:00', tag:'古建', note:'宋代琉璃塔，"天下第一塔"' },
   { id:'baogong', name:'包公祠', city:'开封', price:35, seniorFree:true, childFree:true, dur:60,
@@ -1070,7 +1070,56 @@ var SPOTS = [
   { id:'sanyuan', name:'三苏园', city:'平顶山', price:45, seniorFree:true, childFree:true, dur:90,
     time:'08:30—17:30', tag:'历史', note:'郏县，苏洵苏轼苏辙葬地，与中原大佛顺路' },
   { id:'yexian', name:'叶县县衙', city:'平顶山', price:50, seniorFree:true, childFree:true, dur:90,
-    time:'08:30—17:30', tag:'古建', note:'叶县，明代县衙，中国现存唯一明代县衙' }
+    time:'08:30—17:30', tag:'古建', note:'叶县，明代县衙，中国现存唯一明代县衙' },
+
+  /* ---- 查缺补漏：古建 / 考古 / 红色 / 水利 ---- */
+
+  { id:'nanyangfu', name:'南阳府衙', city:'南阳', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—18:00', tag:'古建 · 必去', note:'中国现存规模最大的古代府衙，与内乡县衙一府一县互相呼应；市区民主街' },
+  { id:'gumubwg', name:'洛阳古墓博物馆', city:'洛阳', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费 · 特色', note:'邙山历代古墓整体搬迁复原，地下展馆，夏天凉快；需预约' },
+  { id:'chongdugou', name:'重渡沟', city:'洛阳', price:80, seniorFree:true, childFree:true, dur:300,
+    time:'07:00—18:00', tag:'4A · 山水', note:'栾川，竹林＋水帘洞，步道平缓适合老人；与老君山、鸡冠洞顺路' },
+
+  { id:'kfchengqiang', name:'开封城墙', city:'开封', price:30, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—21:00', tag:'古建 · 夜游', note:'大梁门登城，城墙上可骑行环城；晚上灯光好看' },
+  { id:'shanshangan', name:'山陕甘会馆', city:'开封', price:20, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—18:00', tag:'古建 · 木雕', note:'徐府街，清代三省商帮会馆，砖雕木雕石雕"三绝"，就在市区' },
+
+  { id:'shangdu', name:'郑州商都遗址博物院', city:'郑州', price:0, seniorFree:true, childFree:true, dur:120,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费 · 考古', note:'3600 年前商代都城城墙旁，市区东大街；需预约，室内暖和' },
+
+  { id:'biggan', name:'比干庙', city:'新乡', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'古建 · 林氏祖庭', note:'卫辉，天下林氏根亲地，庙墓合一，古柏成群' },
+
+  { id:'jiayingguan', name:'嘉应观', city:'焦作', price:40, seniorFree:true, childFree:true, dur:90,
+    time:'08:30—17:30', tag:'古建 · 治黄', note:'武陟，清代黄河河神庙，俗称"黄河故宫"，与云台山同方向' },
+
+  { id:'balingqiao', name:'灞陵桥', city:'许昌', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—17:30', tag:'三国', note:'关羽辞曹挑袍处，"挑袍辞曹"发生地；与春秋楼、曹魏古城顺路' },
+
+  { id:'xiaoshangqiao', name:'小商桥', city:'漯河', price:20, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'古建 · 隋桥', note:'临颍，隋代敞肩石拱桥，比赵州桥还早；旁边有杨再兴陵园' },
+  { id:'jiahuyizhi', name:'贾湖遗址博物馆', city:'漯河', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'09:00—17:00，周一闭馆', tag:'博物馆 · 免费 · 考古', note:'舞阳，9000 年骨笛出土地，中国最早的可吹奏乐器；需预约' },
+
+  { id:'fengxuesi', name:'风穴寺', city:'平顶山', price:30, seniorFree:true, childFree:true, dur:90,
+    time:'08:00—17:30', tag:'古刹 · 古建', note:'汝州，中原四大名刹之一，唐代七祖塔、宋代悬钟阁；与汝瓷小镇顺路' },
+
+  { id:'xiaolangdi', name:'黄河小浪底', city:'济源', price:40, seniorFree:true, childFree:true, dur:180,
+    time:'08:00—18:00', tag:'水利 · 黄河', note:'小浪底大坝与坝后公园；6 月下旬调水调沙最壮观，平日以观景为主' },
+
+  { id:'mashizhuangyuan', name:'马氏庄园', city:'安阳', price:40, seniorFree:true, childFree:true, dur:120,
+    time:'08:30—17:30', tag:'古建 · 近代', note:'安阳县西蒋村，清末两广巡抚马丕瑶府第，号称"中原第一官宅"' },
+  { id:'eyuwan', name:'鄂豫皖苏区首府革命博物馆', city:'信阳', price:0, seniorFree:true, childFree:true, dur:90,
+    time:'09:00—17:00，周一闭馆', tag:'红色 · 免费', note:'新县，鄂豫皖苏区首府，红色教育必去；需预约' },
+
+  { id:'mulanci', name:'木兰祠', city:'商丘', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:00—17:30', tag:'文化', note:'虞城，花木兰故里，祠内有元代碑刻；在商丘市区与芒砀山之间' },
+  { id:'zhugou', name:'竹沟革命纪念馆', city:'驻马店', price:0, seniorFree:true, childFree:true, dur:60,
+    time:'09:00—17:00，周一闭馆', tag:'红色 · 免费', note:'确山，素有"小延安"之称，中原抗战根据地' },
+  { id:'yuanshifu', name:'袁世凯故居', city:'周口', price:30, seniorFree:true, childFree:true, dur:60,
+    time:'08:30—17:30', tag:'近代 · 古建', note:'项城，袁氏行宫与旧居建筑群，中西合璧；距周口市区约 40 分钟' }
 ];
 
 var LEGS = [
@@ -2462,7 +2511,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.10';
+var APP_VER = '2.1.11';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
