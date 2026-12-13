@@ -2674,7 +2674,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.16';
+var APP_VER = '2.1.17';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -3173,6 +3173,7 @@ function initTicket(){
    ========================================================= */
 var UPDATE_URL_KEY = 'hn_update_base_url';
 var JUST_UPDATED_KEY = 'hn_just_updated';
+var SKIP_VER_KEY = 'hn_update_skip';
 
 function verGt(a, b){
   var pa = String(a).split('.'), pb = String(b).split('.');
@@ -3205,6 +3206,63 @@ function checkJustUpdated(){
   } catch(e){}
 }
 
+/* 拉取远端 version.json：有新版返回 {base,version,file,note}，否则 null */
+function fetchVersionInfo(){
+  return new Promise(function(resolve){
+    var base = '';
+    try { base = localStorage.getItem(UPDATE_URL_KEY) || ''; } catch(e){}
+    base = (base || '').replace(/\/+$/,'');
+    if (!base){ resolve(null); return; }
+    if (!window.AndroidUpdate || !window.AndroidUpdate.downloadAndApply){ resolve(null); return; }
+    netGet(base + '/version.json').then(function(body){
+      var info;
+      try { info = JSON.parse(body); } catch(e){ resolve(null); return; }
+      if (!info || !info.version){ resolve(null); return; }
+      if (!verGt(info.version, APP_VER)){ resolve(null); return; }
+      resolve({ base:base, version:info.version, file:info.file || 'index.html', note:info.note || '' });
+    }).catch(function(){ resolve(null); });
+  });
+}
+
+/* 下载并应用更新，成功后自动重启 */
+function applyUpdate(info, btn){
+  if (btn){ btn.disabled = true; btn.textContent = '更新中…'; }
+  setUpdateStatus('发现新版本 v' + info.version + '，正在下载…');
+  var done = false;
+  window.__updateResult = function(id, ok, msg){
+    if (done) return; done = true;
+    if (ok){
+      try { localStorage.setItem(JUST_UPDATED_KEY, info.version); } catch(e){}
+      setUpdateStatus('已下载 v' + info.version + '，正在自动重启…');
+      setTimeout(function(){
+        try { window.AndroidUpdate.reload(); }
+        catch(e){ setUpdateStatus('已下载 v' + info.version + '，请手动重启 App 生效', true); }
+      }, 900);
+    } else {
+      setUpdateStatus('更新失败：' + (msg || '未知错误') + '，请重试', true);
+      if (btn){ btn.disabled = false; btn.textContent = '检查更新'; }
+    }
+  };
+  window.AndroidUpdate.downloadAndApply(info.base + '/' + info.file, 'dl');
+}
+
+/* 启动时检查：有新版弹框询问，用户点否则记住跳过该版本，下次不再打扰 */
+function checkUpdateOnStartup(){
+  fetchVersionInfo().then(function(info){
+    if (!info) return;
+    var skip = '';
+    try { skip = localStorage.getItem(SKIP_VER_KEY) || ''; } catch(e){}
+    if (skip === info.version) return;
+    var msg = '发现新版本 v' + info.version + (info.note ? '（' + info.note + '）' : '') + '，是否现在更新？';
+    if (confirm(msg)){
+      applyUpdate(info, null);
+    } else {
+      try { localStorage.setItem(SKIP_VER_KEY, info.version); } catch(e){}
+    }
+  });
+}
+
+/* 参考页手动检查：发现新版直接下载（不受跳过标记影响） */
 function checkUpdate(){
   var input = document.getElementById('updateUrl');
   var base = (input && input.value.trim()) || '';
@@ -3216,39 +3274,15 @@ function checkUpdate(){
     return;
   }
   var btn0 = document.getElementById('btnCheckUpdate');
-  if (btn0) btn0.disabled = true;   /* 防止下载中重复点击 */
+  if (btn0) btn0.disabled = true;
   setUpdateStatus('正在检查更新…');
-  netGet(base + '/version.json').then(function(body){
-    var info;
-    try { info = JSON.parse(body); } catch(e){ throw new Error('version.json 格式错误'); }
-    if (!info || !info.version) throw new Error('version.json 缺少 version 字段');
-    var latest = info.version, file = info.file || 'index.html';
-    if (!verGt(latest, APP_VER)){
+  fetchVersionInfo().then(function(info){
+    if (!info){
       setUpdateStatus('已是最新版（v' + APP_VER + '）');
       if (btn0) btn0.disabled = false;
       return;
     }
-    setUpdateStatus('发现新版本 v' + latest + '，正在下载…');
-    var done = false;
-    window.__updateResult = function(id, ok, msg){
-      if (done) return; done = true;
-      if (ok){
-        try { localStorage.setItem(JUST_UPDATED_KEY, latest); } catch(e){}
-        setUpdateStatus('已下载 v' + latest + '，正在自动重启…');
-        if (btn0){ btn0.disabled = true; btn0.textContent = '更新中…'; }
-        setTimeout(function(){
-          try { window.AndroidUpdate.reload(); }
-          catch(e){ setUpdateStatus('已下载 v' + latest + '，请手动重启 App 生效', true); }
-        }, 900);
-      } else {
-        setUpdateStatus('更新失败：' + (msg || '未知错误') + '，请重试', true);
-        if (btn0){ btn0.disabled = false; btn0.textContent = '检查更新'; }
-      }
-    };
-    window.AndroidUpdate.downloadAndApply(base + '/' + file, 'dl');
-  }).catch(function(err){
-    setUpdateStatus('检查失败：' + (err && err.message ? err.message : err) + '，请检查地址或网络', true);
-    if (btn0) btn0.disabled = false;
+    applyUpdate(info, btn0);
   });
 }
 
@@ -3265,6 +3299,7 @@ function initUpdate(){
   var btn = document.getElementById('btnCheckUpdate');
   if (btn) btn.onclick = checkUpdate;
   checkJustUpdated();
+  setTimeout(checkUpdateOnStartup, 800);   /* 页面渲染完再检查，避免一打开就打断 */
 }
 
 /* 首次进入：没有日程时给一天空档，便于直接上手（住 0 晚，避免"1 天 7 晚"的矛盾） */
