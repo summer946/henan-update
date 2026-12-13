@@ -1661,7 +1661,22 @@ function renderSpots(){
   if(list.length === 0){
     var empty = document.createElement('div');
     empty.className = 'spot-empty';
-    if(q && spotFilter !== '全部'){
+    /* 万岁山被单独归到「万岁山」分类，搜不到时给出跳转指引 */
+    var wansuiHit = false;
+    if(q){
+      for(var wi=0; wi<SPOTS.length; wi++){
+        var ws = SPOTS[wi];
+        if(ws.id !== 'wansui') continue;
+        var hay0 = (ws.name + ' ' + ws.tag + ' ' + ws.city + ' ' + (ws.note || '')).toLowerCase();
+        if(hay0.indexOf(q) >= 0) wansuiHit = true;
+      }
+    }
+    if(wansuiHit){
+      empty.innerHTML = '万岁山武侠城在「万岁山」分类里　'
+        + '<button type="button" style="color:var(--red);text-decoration:underline;font-size:12px;padding:0;background:none;border:none">点此切换</button>';
+      var wb = empty.querySelector('button');
+      if(wb) wb.onclick = function(){ setSpotSeg('wansui'); };
+    }else if(q && spotFilter !== '全部'){
       empty.textContent = '「' + spotFilter + '」下没有匹配的景点，点「全部」再试';
     }else if(q){
       empty.textContent = '没有找到匹配「' + spotQuery.trim() + '」的景点';
@@ -2510,7 +2525,7 @@ function loadStations(){
 }
 
 /* 顶部状态：显示版本与已拿到的会话 Cookie 项数，便于定位联网问题 */
-var APP_VER = '2.1.12';
+var APP_VER = '2.1.13';
 function updateEnvDiag(){
   var el = document.getElementById('qEnv');
   if(!el || !window.AndroidNet || !window.AndroidNet.get) return;
@@ -3051,6 +3066,8 @@ function checkUpdate(){
     setUpdateStatus('当前是浏览器环境，热更新请在 App 内使用', true);
     return;
   }
+  var btn0 = document.getElementById('btnCheckUpdate');
+  if (btn0) btn0.disabled = true;   /* 防止下载中重复点击 */
   setUpdateStatus('正在检查更新…');
   netGet(base + '/version.json').then(function(body){
     var info;
@@ -3059,6 +3076,7 @@ function checkUpdate(){
     var latest = info.version, file = info.file || 'index.html';
     if (!verGt(latest, APP_VER)){
       setUpdateStatus('已是最新版（v' + APP_VER + '）');
+      if (btn0) btn0.disabled = false;
       return;
     }
     setUpdateStatus('发现新版本 v' + latest + '，正在下载…');
@@ -3068,19 +3086,20 @@ function checkUpdate(){
       if (ok){
         try { localStorage.setItem(JUST_UPDATED_KEY, latest); } catch(e){}
         setUpdateStatus('已下载 v' + latest + '，正在自动重启…');
-        var btn = document.getElementById('btnCheckUpdate');
-        if (btn){ btn.disabled = true; btn.textContent = '更新中…'; }
+        if (btn0){ btn0.disabled = true; btn0.textContent = '更新中…'; }
         setTimeout(function(){
           try { window.AndroidUpdate.reload(); }
           catch(e){ setUpdateStatus('已下载 v' + latest + '，请手动重启 App 生效', true); }
         }, 900);
       } else {
         setUpdateStatus('更新失败：' + (msg || '未知错误') + '，请重试', true);
+        if (btn0){ btn0.disabled = false; btn0.textContent = '检查更新'; }
       }
     };
     window.AndroidUpdate.downloadAndApply(base + '/' + file, 'dl');
   }).catch(function(err){
     setUpdateStatus('检查失败：' + (err && err.message ? err.message : err) + '，请检查地址或网络', true);
+    if (btn0) btn0.disabled = false;
   });
 }
 
